@@ -90,6 +90,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.15
 .about-media .tag{position:absolute;left:8%;bottom:4%;background:var(--espresso);color:#fff;padding:18px 24px;border-radius:14px;box-shadow:var(--shadow);z-index:2}
 .about-media .tag strong{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold-2);display:block;line-height:1}
 .about-media .tag span{font-size:.8rem;opacity:.8}
+.qr-menu{min-height:560px;border-radius:var(--radius);background:var(--white);border:1.5px dashed var(--latte)}
 .about-text h2{font-size:clamp(2.2rem,4vw,3.1rem);margin-bottom:22px}
 .about-text p{color:var(--muted);margin-bottom:18px}
 .features{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
@@ -201,6 +202,7 @@ footer.site a:hover{color:var(--gold-2)}
 @media (max-width:980px){
  .about-grid,.visit-grid{grid-template-columns:1fr;gap:50px}
  .about-media{height:460px}
+ .qr-menu{min-height:420px}
  .sig-grid{grid-template-columns:repeat(2,1fr)}
  .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px}
  .insta-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto}
@@ -267,10 +269,8 @@ footer.site a:hover{color:var(--gold-2)}
 
 <section class="section" id="hakkimizda">
  <div class="container about-grid">
-  <div class="about-media reveal">
-   <img class="m1" data-p="2" data-w="900" alt="Coffeelin girişi ve oturma alanı">
-   <img class="m2" data-p="8" data-w="700" alt="Ev yapımı pasta ve demleme çay">
-   <div class="tag"><strong>Ev Yapımı</strong><span>Her gün taze hazırlanan tatlılar</span></div>
+  <div class="qr-menu reveal" id="qr-menu">
+   <!-- QR menü buraya eklenecek -->
   </div>
   <div class="about-text reveal">
    <span class="eyebrow">Hikâyemiz</span>
