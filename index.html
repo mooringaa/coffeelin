@@ -90,7 +90,6 @@ h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.15
 .about-media .tag{position:absolute;left:8%;bottom:4%;background:var(--espresso);color:#fff;padding:18px 24px;border-radius:14px;box-shadow:var(--shadow);z-index:2}
 .about-media .tag strong{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold-2);display:block;line-height:1}
 .about-media .tag span{font-size:.8rem;opacity:.8}
-.qr-menu{min-height:560px;border-radius:var(--radius);background:var(--white);border:1.5px dashed var(--latte)}
 .about-text h2{font-size:clamp(2.2rem,4vw,3.1rem);margin-bottom:22px}
 .about-text p{color:var(--muted);margin-bottom:18px}
 .features{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
@@ -125,6 +124,32 @@ h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.15
 .menu-item span{font-size:.82rem;color:var(--muted);text-align:right}
 .menu-note{text-align:center;margin-top:40px;color:var(--muted);font-size:.9rem}
 .menu-note b{color:var(--brown)}
+
+/* QR MENU */
+.qr-teaser{position:relative;min-height:560px;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;align-items:flex-end;color:#fff;background:#2b1d16 center/cover no-repeat}
+.qr-teaser::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,12,8,.92) 15%,rgba(20,12,8,.25) 75%)}
+.qr-teaser-inner{position:relative;z-index:2;padding:40px}
+.qr-teaser .script{font-size:2.4rem;color:var(--gold-2);display:block;line-height:1.1}
+.qr-teaser h3{font-size:2.3rem;margin-bottom:10px}
+.qr-teaser p{color:rgba(255,255,255,.82);margin-bottom:24px;max-width:380px}
+.qr-teaser:hover .btn{background:var(--brown)}
+.qrm{background:var(--white)}
+.qrm-cats{position:sticky;top:70px;z-index:20;display:flex;gap:10px;overflow-x:auto;padding:14px 2px;margin-bottom:34px;background:var(--white);scrollbar-width:none;border-bottom:1px solid var(--sand)}
+.qrm-cats::-webkit-scrollbar{display:none}
+.qrm-cat{flex:0 0 auto;padding:9px 18px;border-radius:40px;border:1.5px solid var(--latte);background:transparent;font:600 .86rem 'Manrope',sans-serif;color:var(--brown);cursor:pointer;transition:.25s;white-space:nowrap}
+.qrm-cat.active,.qrm-cat:hover{background:var(--espresso);border-color:var(--espresso);color:#fff}
+.qrm-group{margin-bottom:56px;scroll-margin-top:150px}
+.qrm-group h3{font-size:2.1rem;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.qrm-group h3 small{font-family:'Manrope',sans-serif;font-size:.78rem;color:var(--muted);font-weight:600;letter-spacing:.06em}
+.qrm-list{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+.qrm-item{display:flex;align-items:center;gap:16px;padding:16px 0;border-bottom:1px dashed var(--latte)}
+.qrm-thumb{flex:0 0 68px;height:68px;border-radius:14px;overflow:hidden;background:var(--sand);display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:600;color:var(--gold)}
+.qrm-thumb img{width:100%;height:100%;object-fit:cover}
+.qrm-info{flex:1;min-width:0}
+.qrm-info h4{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;line-height:1.2}
+.qrm-info p{font-size:.84rem;color:var(--muted);line-height:1.45;margin-top:3px}
+.qrm-price{font-weight:700;color:var(--gold);white-space:nowrap;font-size:1rem;text-align:right}
+.qrm-note{text-align:center;color:var(--muted);font-size:.88rem;margin-top:10px}
 
 /* GALLERY */
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:14px}
@@ -202,7 +227,8 @@ footer.site a:hover{color:var(--gold-2)}
 @media (max-width:980px){
  .about-grid,.visit-grid{grid-template-columns:1fr;gap:50px}
  .about-media{height:460px}
- .qr-menu{min-height:420px}
+ .qr-teaser{min-height:420px}
+ .qrm-list{grid-template-columns:1fr}
  .sig-grid{grid-template-columns:repeat(2,1fr)}
  .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px}
  .insta-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto}
@@ -226,6 +252,9 @@ footer.site a:hover{color:var(--gold-2)}
  .foot-grid{grid-template-columns:1fr}
  .hero-badges{gap:24px}
  .menu-item h4{white-space:normal}
+ .qrm-thumb{flex-basis:58px;height:58px}
+ .qrm-info h4{font-size:1.2rem}
+ .qr-teaser-inner{padding:28px}
 }
 </style>
 </head>
@@ -237,7 +266,7 @@ footer.site a:hover{color:var(--gold-2)}
   <button class="burger" id="burger" aria-label="Menüyü aç"><span></span><span></span><span></span></button>
   <ul class="nav-links" id="navLinks">
    <li><a href="#hakkimizda">Hakkımızda</a></li>
-   <li><a href="#menu">Menü</a></li>
+   <li><a href="#qr-menu">QR Menü</a></li>
    <li><a href="#galeri">Galeri</a></li>
    <li><a href="#yorumlar">Yorumlar</a></li>
    <li><a href="#iletisim">İletişim</a></li>
@@ -254,7 +283,7 @@ footer.site a:hover{color:var(--gold-2)}
    <h1>Kahve, tatlı ve ev sıcaklığı</h1>
    <p>Günlük taze ev yapımı tatlılar, özenle demlenen kahveler ve kendinizi evinizde hissedeceğiniz samimi bir ortam. Coffeelin'e hoş geldiniz.</p>
    <div class="hero-actions">
-    <a href="#menu" class="btn btn-gold">Menüyü İncele →</a>
+    <a href="#qr-menu" class="btn btn-gold">Menüyü İncele →</a>
     <a href="https://maps.app.goo.gl/4QbdQwsqaEZY2prj8" target="_blank" rel="noopener" class="btn btn-ghost">Yol Tarifi Al</a>
    </div>
    <div class="hero-badges">
@@ -269,16 +298,21 @@ footer.site a:hover{color:var(--gold-2)}
 
 <section class="section" id="hakkimizda">
  <div class="container about-grid">
-  <div class="qr-menu reveal" id="qr-menu">
-   <!-- QR menü buraya eklenecek -->
-  </div>
+  <a href="#qr-menu" class="qr-teaser reveal" data-bg="16" aria-label="QR Menüyü görüntüle">
+   <div class="qr-teaser-inner">
+    <span class="script">QR Menü</span>
+    <h3>Tüm lezzetlerimiz tek ekranda</h3>
+    <p>Kahvelerimizi, tatlılarımızı ve güncel fiyatlarımızı masanızdan kolayca inceleyin.</p>
+    <span class="btn btn-gold">Menüyü Görüntüle →</span>
+   </div>
+  </a>
   <div class="about-text reveal">
    <span class="eyebrow">Hikâyemiz</span>
    <h2>Bir fincan kahveden fazlası</h2>
    <p>Coffeelin, Ankara Emek Mahallesi'nde, 9. Cadde'nin köşesinde yer alan butik bir tatlı ve kahve evi. Kalabalık zincir kafelerden uzak, sakin ve huzurlu bir mola arayanlar için kapılarımız her gün açık.</p>
    <p>Tatlılarımızı Şifa Hanım'ın elinden, her gün taze ve tamamen ev yapımı olarak hazırlıyoruz. Kahvelerimizi ise her damlasında aynı özeni hissedeceğiniz şekilde, tek tek demliyoruz. Misafirlerimizin en çok söylediği söz: "Bir arkadaşımızın evindeymişiz gibi."</p>
    <div class="features">
-    <div class="feature"><div class="ic">🍰</div><div><b>Ev yapımı tatlılar</b><small>Cheesecake, brownie, pasta ve poğaça</small></div></div>
+    <div class="feature"><div class="ic">🍰</div><div><b>Ev yapımı tatlılar</b><small>Cheesecake, tiramisu, marlenka ve poğaça</small></div></div>
     <div class="feature"><div class="ic">☕</div><div><b>Özenli kahveler</b><small>Espresso bazlılardan dibek ve Türk kahvesine</small></div></div>
     <div class="feature"><div class="ic">🌿</div><div><b>İç ve dış mekân</b><small>Sıcak salon ve korunaklı açık hava bölümü</small></div></div>
     <div class="feature"><div class="ic">💻</div><div><b>Ücretsiz Wi-Fi</b><small>Ders çalışmaya ve çalışmaya uygun sessiz ortam</small></div></div>
@@ -303,73 +337,16 @@ footer.site a:hover{color:var(--gold-2)}
  </div>
 </section>
 
-<section class="section" id="menu">
+<section class="section qrm" id="qr-menu">
  <div class="container">
   <div class="section-head reveal">
-   <span class="eyebrow">Menümüz</span>
-   <h2>Ne içmek istersiniz?</h2>
-   <p>Klasik kahvelerden soğuk içeceklere, sıcak çikolatadan bitki çaylarına geniş bir seçki.</p>
+   <span class="eyebrow">QR Menü</span>
+   <h2>Menümüz</h2>
+   <p>Tüm ürünlerimiz ve güncel fiyatlarımız. Fiyatlar Türk Lirası (₺) cinsindendir.</p>
   </div>
-  <div class="menu-tabs reveal">
-   <button class="menu-tab active" data-tab="klasik">Sıcak Kahveler</button>
-   <button class="menu-tab" data-tab="geleneksel">Geleneksel &amp; Sıcak</button>
-   <button class="menu-tab" data-tab="soguk">Soğuk İçecekler</button>
-   <button class="menu-tab" data-tab="tatli">Tatlılar &amp; Atıştırmalıklar</button>
-  </div>
-
-  <div class="menu-panel active" id="klasik">
-   <div class="menu-item"><h4>Espresso</h4><i class="dots"></i><span>Tek / Duble</span></div>
-   <div class="menu-item"><h4>Americano</h4><i class="dots"></i><span>Sıcak</span></div>
-   <div class="menu-item"><h4>Filtre Kahve</h4><i class="dots"></i><span>Günlük taze demleme</span></div>
-   <div class="menu-item"><h4>Latte</h4><i class="dots"></i><span>Espresso &amp; süt köpüğü</span></div>
-   <div class="menu-item"><h4>Cappuccino</h4><i class="dots"></i><span>Yoğun köpüklü</span></div>
-   <div class="menu-item"><h4>Flat White</h4><i class="dots"></i><span>Duble shot, ipeksi süt</span></div>
-   <div class="menu-item"><h4>Cortado</h4><i class="dots"></i><span>Eşit espresso &amp; süt</span></div>
-   <div class="menu-item"><h4>Mocha</h4><i class="dots"></i><span>Çikolatalı</span></div>
-   <div class="menu-item"><h4>White Mocha</h4><i class="dots"></i><span>Beyaz çikolatalı</span></div>
-   <div class="menu-item"><h4>Berry White Mocha</h4><i class="dots"></i><span>Orman meyveli</span></div>
-   <div class="menu-item"><h4>Caramel Macchiato</h4><i class="dots"></i><span>Karamel soslu</span></div>
-   <div class="menu-item"><h4>Toffee Nut Latte</h4><i class="dots"></i><span>Fındıklı karamel</span></div>
-   <div class="menu-item"><h4>Pumpkin Spice Latte</h4><i class="dots"></i><span>Balkabağı &amp; baharat</span></div>
-   <div class="menu-item"><h4>Chai Tea Latte</h4><i class="dots"></i><span>Baharatlı çay</span></div>
-   <div class="menu-item"><h4>Matcha Latte</h4><i class="dots"></i><span>Japon yeşil çayı</span></div>
-  </div>
-
-  <div class="menu-panel" id="geleneksel">
-   <div class="menu-item"><h4>Türk Kahvesi</h4><i class="dots"></i><span>Klasik / Damla sakızlı</span></div>
-   <div class="menu-item"><h4>Dibek Kahvesi</h4><i class="dots"></i><span>Misafirlerimizin favorisi</span></div>
-   <div class="menu-item"><h4>Salep</h4><i class="dots"></i><span>Tarçınlı, kış klasiği</span></div>
-   <div class="menu-item"><h4>Sıcak Çikolata</h4><i class="dots"></i><span>Klasik / Beyaz</span></div>
-   <div class="menu-item"><h4>Demleme Çay</h4><i class="dots"></i><span>Küçük / Büyük</span></div>
-   <div class="menu-item"><h4>Bitki Çayı</h4><i class="dots"></i><span>Ihlamur · Yeşil çay · Nane limon</span></div>
-  </div>
-
-  <div class="menu-panel" id="soguk">
-   <div class="menu-item"><h4>Iced Latte</h4><i class="dots"></i><span>Buzlu</span></div>
-   <div class="menu-item"><h4>Iced Americano</h4><i class="dots"></i><span>Buzlu</span></div>
-   <div class="menu-item"><h4>Iced Filtre</h4><i class="dots"></i><span>Buzlu</span></div>
-   <div class="menu-item"><h4>Iced Sütlü Filtre</h4><i class="dots"></i><span>Buzlu, sütlü</span></div>
-   <div class="menu-item"><h4>Iced Mocha</h4><i class="dots"></i><span>Çikolatalı</span></div>
-   <div class="menu-item"><h4>Iced White Mocha</h4><i class="dots"></i><span>Beyaz çikolatalı</span></div>
-   <div class="menu-item"><h4>Iced Caramel Macchiato</h4><i class="dots"></i><span>Karamelli</span></div>
-   <div class="menu-item"><h4>Ev Yapımı Limonata</h4><i class="dots"></i><span>Taze sıkım</span></div>
-   <div class="menu-item"><h4>Cool Lime</h4><i class="dots"></i><span>Ferahlatıcı</span></div>
-   <div class="menu-item"><h4>Frozen</h4><i class="dots"></i><span>Böğürtlen · Yaban mersini · Çilek · Çarkıfelek · Mango</span></div>
-   <div class="menu-item"><h4>Frappe</h4><i class="dots"></i><span>Orman meyveli · Mango · Oreolu · Çikolata · Çilek</span></div>
-   <div class="menu-item"><h4>Bubble Tea</h4><i class="dots"></i><span>Elma · Orman meyvesi · Çilek · Çarkıfelek</span></div>
-   <div class="menu-item"><h4>Soda &amp; Meyveli Soda</h4><i class="dots"></i><span>Sade / Meyveli</span></div>
-  </div>
-
-  <div class="menu-panel" id="tatli">
-   <div class="menu-item"><h4>Cheesecake</h4><i class="dots"></i><span>Ev yapımı, günlük taze</span></div>
-   <div class="menu-item"><h4>Brownie</h4><i class="dots"></i><span>Yoğun çikolatalı</span></div>
-   <div class="menu-item"><h4>Dilim Pastalar</h4><i class="dots"></i><span>Günün pastası</span></div>
-   <div class="menu-item"><h4>Kup Tatlılar</h4><i class="dots"></i><span>Meyveli &amp; kremalı</span></div>
-   <div class="menu-item"><h4>Kruvasan</h4><i class="dots"></i><span>Çıtır &amp; tereyağlı</span></div>
-   <div class="menu-item"><h4>Peynirli Poğaça</h4><i class="dots"></i><span>Ev yapımı</span></div>
-  </div>
-
-  <p class="menu-note">Tatlı çeşitlerimiz güne göre değişir. <b>Güncel fiyatlar ve günün tatlıları için</b> bizi arayabilir ya da Instagram hesabımızı takip edebilirsiniz.<br>Ekstra shot ve şurup ilavesi yapılabilir.</p>
+  <nav class="qrm-cats" id="qrmCats" aria-label="Menü kategorileri"></nav>
+  <div id="qrmBody"></div>
+  <p class="qrm-note">Tatlı çeşitlerimiz güne göre değişebilir. Alerjen bilgisi için lütfen bize danışın.</p>
  </div>
 </section>
 
@@ -489,7 +466,7 @@ footer.site a:hover{color:var(--gold-2)}
    </div>
    <div>
     <h4>Keşfet</h4>
-    <ul><li><a href="#hakkimizda">Hakkımızda</a></li><li><a href="#menu">Menü</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#yorumlar">Yorumlar</a></li><li><a href="#iletisim">İletişim</a></li></ul>
+    <ul><li><a href="#hakkimizda">Hakkımızda</a></li><li><a href="#qr-menu">QR Menü</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#yorumlar">Yorumlar</a></li><li><a href="#iletisim">İletişim</a></li></ul>
    </div>
    <div>
     <h4>İletişim</h4>
@@ -524,7 +501,7 @@ footer.site a:hover{color:var(--gold-2)}
  };
  function u(i,w){return B+P[i]+'=w'+w+'-k-no';}
  document.querySelectorAll('img[data-p]').forEach(function(im){im.loading='lazy';im.src=u(im.dataset.p,im.dataset.w||800);im.dataset.full=u(im.dataset.p,1800);});
- var hb=document.querySelector('[data-bg]');hb.style.backgroundImage='url('+u(hb.dataset.bg,1920)+')';
+ document.querySelectorAll('[data-bg]').forEach(function(el){el.style.backgroundImage='url('+u(el.dataset.bg,1600)+')';});
 
  var nav=document.getElementById('nav');
  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>40);}
@@ -532,10 +509,96 @@ footer.site a:hover{color:var(--gold-2)}
  document.getElementById('burger').addEventListener('click',function(){nav.classList.toggle('open');});
  document.querySelectorAll('#navLinks a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});
 
- document.querySelectorAll('.menu-tab').forEach(function(t){t.addEventListener('click',function(){
-  document.querySelectorAll('.menu-tab').forEach(function(x){x.classList.remove('active');});
-  document.querySelectorAll('.menu-panel').forEach(function(x){x.classList.remove('active');});
-  t.classList.add('active');document.getElementById(t.dataset.tab).classList.add('active');});});
+ var M=[
+ ['sicak','Sıcak Kahveler','',[
+  ['Americano','Espresso ve sıcak suyla hazırlanan sade, yumuşak içim','200'],
+  ['Filtre Kahve','Taze demlenmiş, dengeli ve aromatik','205'],
+  ['Sütlü Filtre','Filtre kahve ve sıcak süt','215'],
+  ['Latte','Espresso, buharda ısıtılmış süt ve ince süt köpüğü','240',12],
+  ['Mocha / White Mocha','Espresso, süt ve bitter ya da beyaz çikolata','260'],
+  ['Berry Mocha / Berry White Mocha','Orman meyveli, çikolatalı latte','270'],
+  ['Caramel Latte','Karamel aromalı latte','260'],
+  ['Salted Caramel Latte','Tuzlu karamel aromalı latte','270'],
+  ['Toffee Nut Latte','Fındık ve karamel aromalı latte','250'],
+  ['Vanilla Latte','Vanilya aromalı latte','250'],
+  ['Pumpkin Spice Latte','Balkabağı ve baharat aromalı sezon klasiği','250'],
+  ['Caramel Macchiato','Vanilyalı süt, espresso ve karamel sos','265'],
+  ['Flat White','Duble espresso ve ipeksi süt','240'],
+  ['Cortado','Espresso ve eşit miktarda sıcak süt','225'],
+  ['Cappuccino','Espresso, süt ve bol süt köpüğü','230'],
+  ['Single Espresso','Yoğun ve aromatik tek shot','120'],
+  ['Double Espresso','Çift shot espresso','150']
+ ]],
+ ['soguk','Soğuk Kahveler','',[
+  ['Iced Americano','Buz üzerinde espresso ve soğuk su','220',13],
+  ['Iced Filtre','Buz üzerinde filtre kahve','230',7],
+  ['Iced Sütlü Filtre','Soğuk süt ile filtre kahve','240'],
+  ['Iced Latte','Buz, soğuk süt ve espresso','260'],
+  ['Iced Mocha / White Mocha','Bitter ya da beyaz çikolatalı soğuk latte','280'],
+  ['Iced Berry Mocha / Berry White Mocha','Orman meyveli, çikolatalı soğuk latte','290'],
+  ['Iced Caramel Latte','Karamel aromalı soğuk latte','280'],
+  ['Iced Salted Caramel Latte','Tuzlu karamel aromalı soğuk latte','290'],
+  ['Iced Toffee Nut Latte','Fındık ve karamel aromalı soğuk latte','270'],
+  ['Iced Vanilla Latte','Vanilya aromalı soğuk latte','270']
+ ]],
+ ['klasik','Klasikler','TEK / DUBLE',[
+  ['Türk Kahvesi','Geleneksel usulde pişirilen köpüklü kahve','150 / 180',4],
+  ['Damla Sakızlı Türk Kahvesi','Damla sakızı aromalı Türk kahvesi','150 / 180'],
+  ['Dibek Kahvesi','Yumuşak içimli, aromatik geleneksel kahve','160 / 190',16]
+ ]],
+ ['diger','Diğer İçecekler','',[
+  ['Matcha Latte','Japon yeşil çayı ve süt','230',6],
+  ['Iced Matcha Latte','Buz üzerinde matcha ve soğuk süt','250'],
+  ['Sıcak Çikolata','Yoğun ve kremamsı sıcak çikolata','230',10],
+  ['Salep','Tarçın eşliğinde kış klasiği','225',5],
+  ['Chai Tea Latte','Baharatlı çay ve süt','230'],
+  ['Limonata','Ferahlatıcı limonata','200'],
+  ['Cool Lime','Limeli, ferahlatıcı soğuk içecek','195'],
+  ['Berry Hibiscus','Orman meyveli hibiskus soğuk içecek','210'],
+  ['Coca-Cola / Sprite','Soğuk gazlı içecek','120'],
+  ['Fuse Tea','Soğuk çay','110'],
+  ['Meyveli Soda','Meyve aromalı maden suyu','90'],
+  ['Maden Suyu','Doğal mineralli su','75'],
+  ['Su','Şişe su','35']
+ ]],
+ ['cay','Çaylar','',[
+  ['Demleme Çay','Taze demlenmiş siyah çay · küçük / büyük','80 / 100',9],
+  ['Bitki Çayı Çeşitleri','Günün bitki çayı seçenekleri','180',14]
+ ]],
+ ['tatli','Tatlılar','',[
+  ['Cheesecake','Ev yapımı, günlük taze','290'],
+  ['Tiramisu','Kahveli, mascarpone kremalı İtalyan klasiği','250'],
+  ['Marlenka','Ballı, katmanlı Çek tatlısı','290'],
+  ['Latte Pasta','Kahve kremalı, fındık kaplı pasta','270'],
+  ['Mozaik Pasta','Bisküvi ve çikolatalı klasik lezzet','240'],
+  ['Sufle','Akışkan çikolata dolgulu, sıcak servis','220'],
+  ['Havuçlu Kek','Yumuşak dokulu ev yapımı kek','195'],
+  ['Apple Cinnamon','Elma ve tarçın dolgulu tatlı hamur işi','280'],
+  ['Berliner','Dolgulu, yumuşak çörek','270']
+ ]],
+ ['atistirmalik','Atıştırmalıklar','',[
+  ['Roll Kruvasan','Çıtır katmanlı rulo kruvasan','275',11],
+  ['Poğaça','Ev yapımı peynirli poğaça','75'],
+  ['Peynirli Sandviç','Taze hazırlanan peynirli sandviç','195'],
+  ['Dana Sandviç','Dana etli doyurucu sandviç','230'],
+  ['Protein Bar','Pratik ve besleyici atıştırmalık','110']
+ ]],
+ ['ekstra','Ekstralar','',[
+  ['Ekstra Shot','Kahvenize ilave espresso','65'],
+  ['Ekstra Şurup','Dilediğiniz aromalı şurup','40']
+ ]]
+ ];
+ var qc=document.getElementById('qrmCats'),qb=document.getElementById('qrmBody');
+ M.forEach(function(g,gi){
+  var b=document.createElement('button');b.type='button';b.className='qrm-cat'+(gi?'':' active');b.textContent=g[1];
+  b.addEventListener('click',function(){document.getElementById('m-'+g[0]).scrollIntoView({behavior:'smooth'});});qc.appendChild(b);
+  var h='<div class="qrm-group" id="m-'+g[0]+'"><h3>'+g[1]+(g[2]?' <small>'+g[2]+'</small>':'')+'</h3><div class="qrm-list">';
+  g[3].forEach(function(it){h+='<div class="qrm-item"><div class="qrm-thumb">'+(it[3]!=null?'<img loading="lazy" src="'+u(it[3],240)+'" alt="'+it[0]+'">':it[0].charAt(0))+'</div><div class="qrm-info"><h4>'+it[0]+'</h4><p>'+it[1]+'</p></div><div class="qrm-price">'+it[2]+' ₺</div></div>';});
+  qb.insertAdjacentHTML('beforeend',h+'</div></div>');
+ });
+ var chips=qc.children;
+ var gio=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var i=[].indexOf.call(qb.children,en.target);[].forEach.call(chips,function(c,j){c.classList.toggle('active',i===j);});qc.scrollLeft=chips[i].offsetLeft-qc.offsetLeft-20;});},{rootMargin:'-35% 0px -60% 0px'});
+ [].forEach.call(qb.children,function(g){gio.observe(g);});
 
  var lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img'),items=[].slice.call(document.querySelectorAll('#gallery img, .sig img')),cur=0;
  function show(i){cur=(i+items.length)%items.length;lbImg.src=items[cur].dataset.full;lbImg.alt=items[cur].alt;}
