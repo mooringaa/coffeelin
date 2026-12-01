@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coffeelin Dessert &amp; Coffee House | Emek, Çankaya – Ankara</title>
+<meta name="description" content="Coffeelin Dessert & Coffee House: Emek, Çankaya'da ev yapımı tatlılar, özenle hazırlanan kahveler ve ev sıcaklığında bir ortam. Google'da 4,9 puan.">
+<meta property="og:title" content="Coffeelin Dessert & Coffee House">
+<meta property="og:description" content="Emek'te ev yapımı tatlılar ve özenle hazırlanan kahveler. Her gün açığız.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Coffeelin Dessert & Coffee House","telephone":"+905388341383","priceRange":"₺200–400","address":{"@type":"PostalAddress","streetAddress":"Emek Mah. 9. Cadde No: 7/A","addressLocality":"Çankaya","addressRegion":"Ankara","postalCode":"06490","addressCountry":"TR"},"geo":{"@type":"GeoCoordinates","latitude":39.9174032,"longitude":32.8183158},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"11:00","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"13:00","closes":"23:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"74"},"sameAs":["https://www.instagram.com/coffeelin_coffee/"]}
+</script>
+<style>
+:root{--cream:#faf6f0;--sand:#f1e8dc;--latte:#d9c3a5;--gold:#b8893b;--gold-2:#d4a95a;--espresso:#2b1d16;--brown:#5a3d2e;--muted:#7d6a5d;--white:#fff;--radius:18px;--shadow:0 18px 50px -20px rgba(43,29,22,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--cream);color:var(--espresso);line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.container{width:min(1180px,92%);margin:0 auto}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.15}
+.script{font-family:'Great Vibes',cursive;color:var(--gold);font-weight:400}
+.eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:14px}
+.section{padding:110px 0}
+.section-head{text-align:center;max-width:680px;margin:0 auto 60px}
+.section-head h2{font-size:clamp(2.2rem,4.5vw,3.3rem);margin-bottom:14px}
+.section-head p{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:50px;font-weight:600;font-size:.95rem;transition:all .3s ease;cursor:pointer;border:1.5px solid transparent}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:var(--brown);transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(255,255,255,.7);color:#fff}
+.btn-ghost:hover{background:#fff;color:var(--espresso)}
+.btn-dark{background:var(--espresso);color:#fff}
+.btn-dark:hover{background:var(--gold)}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:all .35s ease;padding:22px 0}
+.nav.scrolled{background:rgba(250,246,240,.94);backdrop-filter:blur(12px);padding:12px 0;box-shadow:0 6px 30px -18px rgba(0,0,0,.35)}
+.nav .container{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;flex-direction:column;line-height:1;color:#fff;transition:color .3s}
+.logo .script{font-size:2.3rem;color:var(--gold-2)}
+.logo small{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;margin-top:2px;padding-left:4px}
+.nav.scrolled .logo{color:var(--espresso)}
+.nav.scrolled .logo .script{color:var(--gold)}
+.nav-links{display:flex;gap:34px;align-items:center;list-style:none}
+.nav-links a{color:#fff;font-weight:500;font-size:.93rem;position:relative;transition:color .3s}
+.nav-links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1.5px;background:var(--gold-2);transition:width .3s}
+.nav-links a:not(.btn):hover::after{width:100%}
+.nav.scrolled .nav-links a:not(.btn){color:var(--espresso)}
+.nav-links .btn{padding:10px 22px}
+.burger{display:none;background:none;border:0;cursor:pointer;width:34px;height:26px;position:relative}
+.burger span{position:absolute;left:0;width:100%;height:2px;background:#fff;transition:.3s}
+.burger span:nth-child(1){top:4px}.burger span:nth-child(2){top:12px}.burger span:nth-child(3){top:20px}
+.nav.scrolled .burger span,.nav.open .burger span{background:var(--espresso)}
+.nav.open .burger span:nth-child(1){top:12px;transform:rotate(45deg)}
+.nav.open .burger span:nth-child(2){opacity:0}
+.nav.open .burger span:nth-child(3){top:12px;transform:rotate(-45deg)}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;color:#fff;overflow:hidden;background:#2b1d16}
+.hero-bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.06);animation:zoom 18s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(28,18,13,.88) 0%,rgba(28,18,13,.6) 45%,rgba(28,18,13,.2) 100%)}
+.hero .container{position:relative;z-index:2}
+.hero-content{max-width:640px;padding-top:60px}
+.hero .script{font-size:clamp(2rem,4vw,2.8rem);color:var(--gold-2);display:block;margin-bottom:6px}
+.hero h1{font-size:clamp(3rem,7vw,5.4rem);font-weight:600;margin-bottom:22px;letter-spacing:-.01em}
+.hero p{font-size:1.12rem;color:rgba(255,255,255,.85);max-width:520px;margin-bottom:36px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-badges{display:flex;gap:34px;margin-top:56px;flex-wrap:wrap}
+.hero-badges div{display:flex;flex-direction:column}
+.hero-badges strong{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--gold-2);line-height:1}
+.hero-badges span{font-size:.8rem;letter-spacing:.08em;color:rgba(255,255,255,.75);margin-top:6px}
+.scroll-cue{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:2;width:26px;height:42px;border:2px solid rgba(255,255,255,.6);border-radius:20px}
+.scroll-cue::after{content:"";position:absolute;top:8px;left:50%;width:4px;height:8px;margin-left:-2px;background:#fff;border-radius:4px;animation:cue 1.8s infinite}
+@keyframes cue{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(14px)}}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:80px;align-items:center}
+.about-media{position:relative;height:560px}
+.about-media img{position:absolute;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow)}
+.about-media .m1{width:68%;height:82%;top:0;left:0}
+.about-media .m2{width:52%;height:56%;right:0;bottom:0;border:8px solid var(--cream)}
+.about-media .tag{position:absolute;left:8%;bottom:4%;background:var(--espresso);color:#fff;padding:18px 24px;border-radius:14px;box-shadow:var(--shadow);z-index:2}
+.about-media .tag strong{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold-2);display:block;line-height:1}
+.about-media .tag span{font-size:.8rem;opacity:.8}
+.about-text h2{font-size:clamp(2.2rem,4vw,3.1rem);margin-bottom:22px}
+.about-text p{color:var(--muted);margin-bottom:18px}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.feature{display:flex;gap:12px;align-items:flex-start;background:var(--white);padding:16px;border-radius:14px;border:1px solid var(--sand)}
+.feature .ic{flex:0 0 40px;height:40px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-size:1.15rem}
+.feature b{display:block;font-size:.93rem}
+.feature small{color:var(--muted);font-size:.8rem;line-height:1.4;display:block}
+
+/* SIGNATURE STRIP */
+.strip{background:var(--espresso);color:#fff;padding:90px 0}
+.strip .section-head h2{color:#fff}
+.strip .section-head p{color:rgba(255,255,255,.7)}
+.sig-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.sig{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:3/4;cursor:pointer}
+.sig img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.sig:hover img{transform:scale(1.07)}
+.sig::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,12,8,.85),transparent 55%)}
+.sig figcaption{position:absolute;left:20px;right:20px;bottom:20px;z-index:2}
+.sig figcaption h3{font-size:1.6rem;color:#fff}
+.sig figcaption p{font-size:.85rem;color:rgba(255,255,255,.75);line-height:1.5}
+
+/* MENU */
+.menu-tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:46px}
+.menu-tab{padding:11px 24px;border-radius:40px;border:1.5px solid var(--latte);background:transparent;font-family:inherit;font-weight:600;font-size:.9rem;color:var(--brown);cursor:pointer;transition:.25s}
+.menu-tab.active,.menu-tab:hover{background:var(--espresso);border-color:var(--espresso);color:#fff}
+.menu-panel{display:none;animation:fade .45s ease}
+.menu-panel.active{display:grid;grid-template-columns:1fr 1fr;gap:6px 70px}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.menu-item{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px dashed var(--latte)}
+.menu-item h4{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;white-space:nowrap}
+.menu-item .dots{flex:1}
+.menu-item span{font-size:.82rem;color:var(--muted);text-align:right}
+.menu-note{text-align:center;margin-top:40px;color:var(--muted);font-size:.9rem}
+.menu-note b{color:var(--brown)}
+
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:14px}
+.gallery figure{position:relative;overflow:hidden;border-radius:14px;cursor:zoom-in;background:var(--sand)}
+.gallery figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,filter .4s}
+.gallery figure:hover img{transform:scale(1.06);filter:brightness(.88)}
+.gallery .tall{grid-row:span 2}
+.gallery .wide{grid-column:span 2}
+.lightbox{position:fixed;inset:0;background:rgba(15,10,7,.94);z-index:100;display:none;align-items:center;justify-content:center;padding:30px}
+.lightbox.open{display:flex}
+.lightbox img{max-height:86vh;max-width:90vw;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb-btn{position:absolute;background:rgba(255,255,255,.1);border:0;color:#fff;width:52px;height:52px;border-radius:50%;font-size:1.6rem;cursor:pointer;transition:.25s}
+.lb-btn:hover{background:var(--gold)}
+.lb-close{top:24px;right:24px}.lb-prev{left:24px;top:50%;transform:translateY(-50%)}.lb-next{right:24px;top:50%;transform:translateY(-50%)}
+
+/* REVIEWS */
+.reviews{background:var(--sand)}
+.rating-card{display:flex;align-items:center;justify-content:center;gap:28px;margin:-20px auto 56px;flex-wrap:wrap;text-align:left}
+.rating-card .big{font-family:'Cormorant Garamond',serif;font-size:5rem;line-height:1;color:var(--espresso)}
+.stars{color:var(--gold);letter-spacing:3px;font-size:1.2rem}
+.rating-card small{color:var(--muted);display:block}
+.review-grid{columns:3 320px;column-gap:24px}
+.review{break-inside:avoid;background:var(--white);border-radius:var(--radius);padding:28px;margin-bottom:24px;box-shadow:0 10px 30px -22px rgba(43,29,22,.4);position:relative}
+.review::before{content:"“";position:absolute;top:6px;right:22px;font-family:'Cormorant Garamond',serif;font-size:5rem;color:var(--sand);line-height:1}
+.review p{color:var(--brown);font-size:.97rem;margin:12px 0 18px;position:relative}
+.review footer{display:flex;align-items:center;gap:12px}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--espresso);color:var(--gold-2);display:grid;place-items:center;font-weight:700;font-family:'Cormorant Garamond',serif;font-size:1.2rem}
+.review footer b{display:block;font-size:.92rem}
+.review footer small{color:var(--muted);font-size:.78rem}
+.reviews-cta{text-align:center;margin-top:24px}
+
+/* INSTAGRAM */
+.insta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
+.insta-grid iframe{width:100%;min-height:560px;border:0;border-radius:14px;background:#fff;box-shadow:0 10px 30px -22px rgba(43,29,22,.4)}
+.insta-cta{text-align:center;margin-top:40px}
+
+/* VISIT */
+.visit-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:50px;align-items:stretch}
+.info-card{background:var(--espresso);color:#fff;border-radius:var(--radius);padding:46px;display:flex;flex-direction:column;gap:30px}
+.info-card h3{font-size:2.1rem}
+.status{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:30px;font-size:.82rem;font-weight:600;background:rgba(255,255,255,.08);width:fit-content}
+.status i{width:9px;height:9px;border-radius:50%;background:#6fcf7f;box-shadow:0 0 0 4px rgba(111,207,127,.2)}
+.status.closed i{background:#e57373;box-shadow:0 0 0 4px rgba(229,115,115,.2)}
+.info-row{display:flex;gap:16px}
+.info-row .ic{flex:0 0 44px;height:44px;border-radius:50%;background:rgba(212,169,90,.15);display:grid;place-items:center;font-size:1.1rem}
+.info-row small{display:block;color:var(--gold-2);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.info-row a:hover{color:var(--gold-2)}
+.hours{width:100%;border-collapse:collapse;font-size:.93rem}
+.hours td{padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.hours td:last-child{text-align:right}
+.hours tr.today td{color:var(--gold-2);font-weight:700}
+.map{border-radius:var(--radius);overflow:hidden;min-height:480px;box-shadow:var(--shadow)}
+.map iframe{width:100%;height:100%;min-height:480px;border:0;filter:sepia(.25) saturate(.9)}
+
+/* FOOTER */
+footer.site{background:#1c130e;color:rgba(255,255,255,.7);padding:70px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px;margin-bottom:50px}
+footer.site .logo{color:#fff}
+footer.site h4{font-family:'Cormorant Garamond',serif;color:#fff;font-size:1.3rem;margin-bottom:16px}
+footer.site ul{list-style:none;display:grid;gap:8px;font-size:.92rem}
+footer.site a:hover{color:var(--gold-2)}
+.socials{display:flex;gap:12px;margin-top:20px}
+.socials a{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;transition:.3s}
+.socials a:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+.socials svg{width:18px;height:18px;fill:currentColor}
+.copy{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;font-size:.82rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+.fab{position:fixed;right:22px;bottom:22px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(0,0,0,.4);transition:transform .3s}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:28px;height:28px;fill:#fff}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:980px){
+ .about-grid,.visit-grid{grid-template-columns:1fr;gap:50px}
+ .about-media{height:460px}
+ .sig-grid{grid-template-columns:repeat(2,1fr)}
+ .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:200px}
+ .insta-grid{grid-template-columns:1fr;max-width:480px;margin:0 auto}
+ .foot-grid{grid-template-columns:1fr 1fr}
+ .menu-panel.active{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+ .burger{display:block;z-index:60}
+ .nav-links{position:fixed;inset:0;background:var(--cream);flex-direction:column;justify-content:center;gap:28px;transform:translateX(100%);transition:transform .4s ease}
+ .nav.open .nav-links{transform:none}
+ .nav-links a:not(.btn){color:var(--espresso);font-size:1.3rem;font-family:'Cormorant Garamond',serif}
+ .nav.open .logo{color:var(--espresso)}
+}
+@media (max-width:600px){
+ .section{padding:80px 0}
+ .features{grid-template-columns:1fr}
+ .sig-grid{grid-template-columns:1fr 1fr;gap:12px}
+ .sig figcaption h3{font-size:1.2rem}.sig figcaption p{display:none}
+ .gallery .wide{grid-column:span 2}
+ .info-card{padding:30px}
+ .foot-grid{grid-template-columns:1fr}
+ .hero-badges{gap:24px}
+ .menu-item h4{white-space:normal}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+ <div class="container">
+  <a href="#" class="logo" aria-label="Coffeelin ana sayfa"><span class="script">Coffeelin</span><small>Dessert &amp; Coffee House</small></a>
+  <button class="burger" id="burger" aria-label="Menüyü aç"><span></span><span></span><span></span></button>
+  <ul class="nav-links" id="navLinks">
+   <li><a href="#hakkimizda">Hakkımızda</a></li>
+   <li><a href="#menu">Menü</a></li>
+   <li><a href="#galeri">Galeri</a></li>
+   <li><a href="#yorumlar">Yorumlar</a></li>
+   <li><a href="#iletisim">İletişim</a></li>
+   <li><a href="tel:+905388341383" class="btn btn-gold">Hemen Ara</a></li>
+  </ul>
+ </div>
+</header>
+
+<section class="hero">
+ <div class="hero-bg" data-bg="0"></div>
+ <div class="container">
+  <div class="hero-content">
+   <span class="script">Emek'in en tatlı köşesi</span>
+   <h1>Kahve, tatlı ve ev sıcaklığı</h1>
+   <p>Günlük taze ev yapımı tatlılar, özenle demlenen kahveler ve kendinizi evinizde hissedeceğiniz samimi bir ortam. Coffeelin'e hoş geldiniz.</p>
+   <div class="hero-actions">
+    <a href="#menu" class="btn btn-gold">Menüyü İncele →</a>
+    <a href="https://maps.app.goo.gl/4QbdQwsqaEZY2prj8" target="_blank" rel="noopener" class="btn btn-ghost">Yol Tarifi Al</a>
+   </div>
+   <div class="hero-badges">
+    <div><strong>4,9 ★</strong><span>GOOGLE PUANI</span></div>
+    <div><strong>74+</strong><span>MUTLU MİSAFİR YORUMU</span></div>
+    <div><strong>7/7</strong><span>HER GÜN AÇIĞIZ</span></div>
+   </div>
+  </div>
+ </div>
+ <a href="#hakkimizda" class="scroll-cue" aria-label="Aşağı kaydır"></a>
+</section>
+
+<section class="section" id="hakkimizda">
+ <div class="container about-grid">
+  <div class="about-media reveal">
+   <img class="m1" data-p="2" data-w="900" alt="Coffeelin girişi ve oturma alanı">
+   <img class="m2" data-p="8" data-w="700" alt="Ev yapımı pasta ve demleme çay">
+   <div class="tag"><strong>Ev Yapımı</strong><span>Her gün taze hazırlanan tatlılar</span></div>
+  </div>
+  <div class="about-text reveal">
+   <span class="eyebrow">Hikâyemiz</span>
+   <h2>Bir fincan kahveden fazlası</h2>
+   <p>Coffeelin, Ankara Emek Mahallesi'nde, 9. Cadde'nin köşesinde yer alan butik bir tatlı ve kahve evi. Kalabalık zincir kafelerden uzak, sakin ve huzurlu bir mola arayanlar için kapılarımız her gün açık.</p>
+   <p>Tatlılarımızı Şifa Hanım'ın elinden, her gün taze ve tamamen ev yapımı olarak hazırlıyoruz. Kahvelerimizi ise her damlasında aynı özeni hissedeceğiniz şekilde, tek tek demliyoruz. Misafirlerimizin en çok söylediği söz: "Bir arkadaşımızın evindeymişiz gibi."</p>
+   <div class="features">
+    <div class="feature"><div class="ic">🍰</div><div><b>Ev yapımı tatlılar</b><small>Cheesecake, brownie, pasta ve poğaça</small></div></div>
+    <div class="feature"><div class="ic">☕</div><div><b>Özenli kahveler</b><small>Espresso bazlılardan dibek ve Türk kahvesine</small></div></div>
+    <div class="feature"><div class="ic">🌿</div><div><b>İç ve dış mekân</b><small>Sıcak salon ve korunaklı açık hava bölümü</small></div></div>
+    <div class="feature"><div class="ic">💻</div><div><b>Ücretsiz Wi-Fi</b><small>Ders çalışmaya ve çalışmaya uygun sessiz ortam</small></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="strip">
+ <div class="container">
+  <div class="section-head reveal">
+   <span class="eyebrow">Öne Çıkanlar</span>
+   <h2>Misafirlerimizin favorileri</h2>
+   <p>Fincandan tabağa, her detayında emek olan lezzetler.</p>
+  </div>
+  <div class="sig-grid">
+   <figure class="sig reveal"><img data-p="4" data-w="700" alt="Türk kahvesi"><figcaption><h3>Türk Kahvesi</h3><p>Klasik ya da damla sakızlı, lokum eşliğinde.</p></figcaption></figure>
+   <figure class="sig reveal"><img data-p="6" data-w="700" alt="Matcha latte"><figcaption><h3>Matcha Latte</h3><p>Yumuşak içimli, köpüklü ve ferahlatıcı.</p></figcaption></figure>
+   <figure class="sig reveal"><img data-p="11" data-w="700" alt="Kruvasan"><figcaption><h3>Taze Hamur İşleri</h3><p>Kruvasan ve ev yapımı peynirli poğaça.</p></figcaption></figure>
+   <figure class="sig reveal"><img data-p="13" data-w="700" alt="Iced americano"><figcaption><h3>Soğuk Kahveler</h3><p>Iced Americano'dan Iced White Mocha'ya.</p></figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="menu">
+ <div class="container">
+  <div class="section-head reveal">
+   <span class="eyebrow">Menümüz</span>
+   <h2>Ne içmek istersiniz?</h2>
+   <p>Klasik kahvelerden soğuk içeceklere, sıcak çikolatadan bitki çaylarına geniş bir seçki.</p>
+  </div>
+  <div class="menu-tabs reveal">
+   <button class="menu-tab active" data-tab="klasik">Sıcak Kahveler</button>
+   <button class="menu-tab" data-tab="geleneksel">Geleneksel &amp; Sıcak</button>
+   <button class="menu-tab" data-tab="soguk">Soğuk İçecekler</button>
+   <button class="menu-tab" data-tab="tatli">Tatlılar &amp; Atıştırmalıklar</button>
+  </div>
+
+  <div class="menu-panel active" id="klasik">
+   <div class="menu-item"><h4>Espresso</h4><i class="dots"></i><span>Tek / Duble</span></div>
+   <div class="menu-item"><h4>Americano</h4><i class="dots"></i><span>Sıcak</span></div>
+   <div class="menu-item"><h4>Filtre Kahve</h4><i class="dots"></i><span>Günlük taze demleme</span></div>
+   <div class="menu-item"><h4>Latte</h4><i class="dots"></i><span>Espresso &amp; süt köpüğü</span></div>
+   <div class="menu-item"><h4>Cappuccino</h4><i class="dots"></i><span>Yoğun köpüklü</span></div>
+   <div class="menu-item"><h4>Flat White</h4><i class="dots"></i><span>Duble shot, ipeksi süt</span></div>
+   <div class="menu-item"><h4>Cortado</h4><i class="dots"></i><span>Eşit espresso &amp; süt</span></div>
+   <div class="menu-item"><h4>Mocha</h4><i class="dots"></i><span>Çikolatalı</span></div>
+   <div class="menu-item"><h4>White Mocha</h4><i class="dots"></i><span>Beyaz çikolatalı</span></div>
+   <div class="menu-item"><h4>Berry White Mocha</h4><i class="dots"></i><span>Orman meyveli</span></div>
+   <div class="menu-item"><h4>Caramel Macchiato</h4><i class="dots"></i><span>Karamel soslu</span></div>
+   <div class="menu-item"><h4>Toffee Nut Latte</h4><i class="dots"></i><span>Fındıklı karamel</span></div>
+   <div class="menu-item"><h4>Pumpkin Spice Latte</h4><i class="dots"></i><span>Balkabağı &amp; baharat</span></div>
+   <div class="menu-item"><h4>Chai Tea Latte</h4><i class="dots"></i><span>Baharatlı çay</span></div>
+   <div class="menu-item"><h4>Matcha Latte</h4><i class="dots"></i><span>Japon yeşil çayı</span></div>
+  </div>
+
+  <div class="menu-panel" id="geleneksel">
+   <div class="menu-item"><h4>Türk Kahvesi</h4><i class="dots"></i><span>Klasik / Damla sakızlı</span></div>
+   <div class="menu-item"><h4>Dibek Kahvesi</h4><i class="dots"></i><span>Misafirlerimizin favorisi</span></div>
+   <div class="menu-item"><h4>Salep</h4><i class="dots"></i><span>Tarçınlı, kış klasiği</span></div>
+   <div class="menu-item"><h4>Sıcak Çikolata</h4><i class="dots"></i><span>Klasik / Beyaz</span></div>
+   <div class="menu-item"><h4>Demleme Çay</h4><i class="dots"></i><span>Küçük / Büyük</span></div>
+   <div class="menu-item"><h4>Bitki Çayı</h4><i class="dots"></i><span>Ihlamur · Yeşil çay · Nane limon</span></div>
+  </div>
+
+  <div class="menu-panel" id="soguk">
+   <div class="menu-item"><h4>Iced Latte</h4><i class="dots"></i><span>Buzlu</span></div>
+   <div class="menu-item"><h4>Iced Americano</h4><i class="dots"></i><span>Buzlu</span></div>
+   <div class="menu-item"><h4>Iced Filtre</h4><i class="dots"></i><span>Buzlu</span></div>
+   <div class="menu-item"><h4>Iced Sütlü Filtre</h4><i class="dots"></i><span>Buzlu, sütlü</span></div>
+   <div class="menu-item"><h4>Iced Mocha</h4><i class="dots"></i><span>Çikolatalı</span></div>
+   <div class="menu-item"><h4>Iced White Mocha</h4><i class="dots"></i><span>Beyaz çikolatalı</span></div>
+   <div class="menu-item"><h4>Iced Caramel Macchiato</h4><i class="dots"></i><span>Karamelli</span></div>
+   <div class="menu-item"><h4>Ev Yapımı Limonata</h4><i class="dots"></i><span>Taze sıkım</span></div>
+   <div class="menu-item"><h4>Cool Lime</h4><i class="dots"></i><span>Ferahlatıcı</span></div>
+   <div class="menu-item"><h4>Frozen</h4><i class="dots"></i><span>Böğürtlen · Yaban mersini · Çilek · Çarkıfelek · Mango</span></div>
+   <div class="menu-item"><h4>Frappe</h4><i class="dots"></i><span>Orman meyveli · Mango · Oreolu · Çikolata · Çilek</span></div>
+   <div class="menu-item"><h4>Bubble Tea</h4><i class="dots"></i><span>Elma · Orman meyvesi · Çilek · Çarkıfelek</span></div>
+   <div class="menu-item"><h4>Soda &amp; Meyveli Soda</h4><i class="dots"></i><span>Sade / Meyveli</span></div>
+  </div>
+
+  <div class="menu-panel" id="tatli">
+   <div class="menu-item"><h4>Cheesecake</h4><i class="dots"></i><span>Ev yapımı, günlük taze</span></div>
+   <div class="menu-item"><h4>Brownie</h4><i class="dots"></i><span>Yoğun çikolatalı</span></div>
+   <div class="menu-item"><h4>Dilim Pastalar</h4><i class="dots"></i><span>Günün pastası</span></div>
+   <div class="menu-item"><h4>Kup Tatlılar</h4><i class="dots"></i><span>Meyveli &amp; kremalı</span></div>
+   <div class="menu-item"><h4>Kruvasan</h4><i class="dots"></i><span>Çıtır &amp; tereyağlı</span></div>
+   <div class="menu-item"><h4>Peynirli Poğaça</h4><i class="dots"></i><span>Ev yapımı</span></div>
+  </div>
+
+  <p class="menu-note">Tatlı çeşitlerimiz güne göre değişir. <b>Güncel fiyatlar ve günün tatlıları için</b> bizi arayabilir ya da Instagram hesabımızı takip edebilirsiniz.<br>Ekstra shot ve şurup ilavesi yapılabilir.</p>
+ </div>
+</section>
+
+<section class="section" id="galeri" style="padding-top:0">
+ <div class="container">
+  <div class="section-head reveal">
+   <span class="eyebrow">Galeri</span>
+   <h2>Coffeelin'den kareler</h2>
+   <p>Mekânımızdan, fincanlarımızdan ve tabaklarımızdan küçük anlar.</p>
+  </div>
+  <div class="gallery reveal" id="gallery">
+   <figure class="wide tall"><img data-p="0" data-w="1200" alt="Coffeelin dış cephe ve açık hava oturma alanı"></figure>
+   <figure><img data-p="5" data-w="600" alt="Tarçınlı salep"></figure>
+   <figure class="tall"><img data-p="7" data-w="600" alt="Soğuk kahve"></figure>
+   <figure><img data-p="10" data-w="600" alt="Brownie ve sıcak çikolata"></figure>
+   <figure><img data-p="16" data-w="600" alt="Kahve ve kitap"></figure>
+   <figure class="wide"><img data-p="15" data-w="1000" alt="Bahçede tatlılar"></figure>
+   <figure><img data-p="12" data-w="600" alt="Latte fincanı"></figure>
+   <figure><img data-p="9" data-w="600" alt="Demleme çay"></figure>
+   <figure class="wide"><img data-p="14" data-w="1000" alt="Açık hava bölümünde çay keyfi"></figure>
+  </div>
+ </div>
+</section>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+ <button class="lb-btn lb-close" aria-label="Kapat">×</button>
+ <button class="lb-btn lb-prev" aria-label="Önceki">‹</button>
+ <img alt="">
+ <button class="lb-btn lb-next" aria-label="Sonraki">›</button>
+</div>
+
+<section class="section reviews" id="yorumlar">
+ <div class="container">
+  <div class="section-head reveal">
+   <span class="eyebrow">Misafir Yorumları</span>
+   <h2>Sizden gelenler</h2>
+  </div>
+  <div class="rating-card reveal">
+   <div class="big">4,9</div>
+   <div><div class="stars">★★★★★</div><b>Google Haritalar'da 74 yorum</b><small>Gerçek misafirlerimizin değerlendirmeleri</small></div>
+  </div>
+  <div class="review-grid">
+   <article class="review reveal"><div class="stars">★★★★★</div><p>Bu kafeye her geldiğimde kendimi evimde gibi hissediyorum. Ortamı sıcacık, kahveleri ve tatlıları çok lezzetli ama en güzeli de sizi gerçekten gülümseyerek karşılamaları. Bir kez geldikten sonra tekrar tekrar gelmek isteyeceğiniz yerlerden biri.</p><footer><div class="avatar">İ</div><div><b>İçim</b><small>Google yorumu</small></div></footer></article>
+   <article class="review reveal"><div class="stars">★★★★★</div><p>Küçük, sıcak bir atmosferi var. Girdiğim en temiz ve özenli cafe. Tatları da güzel. Cafe sahibi hep güler yüzlü. Kesinlikle gelmenizi tavsiye ederim.</p><footer><div class="avatar">B</div><div><b>Beyzanur</b><small>Google yorumu</small></div></footer></article>
+   <article class="review reveal"><div class="stars">★★★★★</div><p>Burada kahve içince çok uzun süredir iyi bir kahve içmediğimi fark ettim. Kahvenin lezzeti, iç ve dış mekân tasarımı, sakin ve huzurlu müzikleri, işletmecisinin güler yüzü ve ilgisiyle bütün olarak çok beğendim.</p><footer><div class="avatar">V</div><div><b>Veli Gürkan Ş.</b><small>Google yorumu</small></div></footer></article>
+   <article class="review reveal"><div class="stars">★★★★★</div><p>Tek kelimeyle harikaydı. Ev ortamında rahatlık istiyorsanız gözünüz kapalı gelin, bayılacaksınız. Emeğinize sağlık. Bu arada dibek kahvesi harikaydı!</p><footer><div class="avatar">S</div><div><b>Seda</b><small>Google yorumu</small></div></footer></article>
+   <article class="review reveal"><div class="stars">★★★★★</div><p>Muhteşem bir deneyim yaşadığımız harika bir ortam. Lezzetli ve el yapımı tatlılarının yanı sıra zarif ve rahatlatıcı atmosferi ile de bizleri çok etkiledi. Kesinlikle tekrar ziyaret etmek isteyeceğim bir mekân!</p><footer><div class="avatar">R</div><div><b>Ravza Nur P.</b><small>Google yorumu</small></div></footer></article>
+   <article class="review reveal"><div class="stars">★★★★★</div><p>Çalıştığım yere yakın olan bu kafe, öğle kahvesini içeceğimizde "nereye gitsek" sorusunu tamamen ortadan kaldırdı. Sunumlar da lezzetler de birbirinden göz alıcı. İster samimi ve sıcak içeride, ister havadar ve korunaklı dışarıda anın tadını çıkarabilirsiniz.</p><footer><div class="avatar">K</div><div><b>Kübra Ö. T.</b><small>Google yorumu</small></div></footer></article>
+   <article class="review reveal"><div class="stars">★★★★★</div><p>Bugün ilk defa gittim ve bayıldım. Atmosfer, kahveler, cheesecake ve o ev yapımı peynirli poğaça çok lezzetliydi. Müzik bile çok güzeldi, çok keyif aldım.</p><footer><div class="avatar">Y</div><div><b>Yasemin Y.</b><small>Google yorumu</small></div></footer></article>
+   <article class="review reveal"><div class="stars">★★★★★</div><p>Emek çevresinde kalabalık zincir kafelerden sıkıldıysanız ve sakin, hoş bir kahveci arıyorsanız kesinlikle öneririm. Çok sıcak bir ortamı var, ürünleri taze ve uygun fiyatlı.</p><footer><div class="avatar">E</div><div><b>Ege Y.</b><small>Google yorumu</small></div></footer></article>
+   <article class="review reveal"><div class="stars">★★★★★</div><p>Sıcak ve hoş bir atmosferi var. Kahveleri lezzetli, müzik playlistlerine bayıldım. Ders çalışmak için de uygun. Oldukça rahat hissettiğim bir mekân.</p><footer><div class="avatar">C</div><div><b>Ceren A.</b><small>Google yorumu</small></div></footer></article>
+  </div>
+  <div class="reviews-cta"><a class="btn btn-dark" href="https://maps.app.goo.gl/4QbdQwsqaEZY2prj8" target="_blank" rel="noopener">Tüm yorumları Google'da gör</a></div>
+ </div>
+</section>
+
+<section class="section" id="instagram">
+ <div class="container">
+  <div class="section-head reveal">
+   <span class="eyebrow">@coffeelin_coffee</span>
+   <h2>Instagram'da biz</h2>
+   <p>Yeni lezzetler, günün tatlıları ve mekândan anlar için bizi takip edin.</p>
+  </div>
+  <div class="insta-grid">
+   <iframe loading="lazy" src="https://www.instagram.com/p/DTkm88iiA4i/embed/" title="Coffeelin Instagram gönderisi"></iframe>
+   <iframe loading="lazy" src="https://www.instagram.com/p/DQjy81mCH9r/embed/" title="Coffeelin Instagram gönderisi"></iframe>
+   <iframe loading="lazy" src="https://www.instagram.com/p/DRPeUoviGyz/embed/" title="Coffeelin Instagram gönderisi"></iframe>
+  </div>
+  <div class="insta-cta"><a class="btn btn-gold" href="https://www.instagram.com/coffeelin_coffee/" target="_blank" rel="noopener">Instagram'da Takip Et</a></div>
+ </div>
+</section>
+
+<section class="section" id="iletisim" style="padding-top:0">
+ <div class="container">
+  <div class="section-head reveal">
+   <span class="eyebrow">Ziyaret Edin</span>
+   <h2>Sizi bekliyoruz</h2>
+  </div>
+  <div class="visit-grid">
+   <div class="info-card reveal">
+    <div>
+     <h3>Coffeelin</h3>
+     <div class="status" id="status"><i></i><span>Açık</span></div>
+    </div>
+    <div class="info-row"><div class="ic">📍</div><div><small>Adres</small><a href="https://maps.app.goo.gl/4QbdQwsqaEZY2prj8" target="_blank" rel="noopener">Emek Mahallesi, 9. Cadde No: 7/A<br>06490 Çankaya / Ankara</a></div></div>
+    <div class="info-row"><div class="ic">📞</div><div><small>Telefon</small><a href="tel:+905388341383">0538 834 13 83</a></div></div>
+    <div class="info-row"><div class="ic">🕒</div><div style="flex:1"><small>Çalışma Saatleri</small>
+     <table class="hours" id="hours">
+      <tr data-d="1"><td>Pazartesi</td><td>11:00 – 23:00</td></tr>
+      <tr data-d="2"><td>Salı</td><td>11:00 – 23:00</td></tr>
+      <tr data-d="3"><td>Çarşamba</td><td>11:00 – 23:00</td></tr>
+      <tr data-d="4"><td>Perşembe</td><td>11:00 – 23:00</td></tr>
+      <tr data-d="5"><td>Cuma</td><td>11:00 – 23:00</td></tr>
+      <tr data-d="6"><td>Cumartesi</td><td>11:00 – 23:00</td></tr>
+      <tr data-d="0"><td>Pazar</td><td>13:00 – 23:00</td></tr>
+     </table></div></div>
+    <div class="info-row"><div class="ic">✨</div><div><small>Olanaklar</small>İçeride servis · Paket servis · Açık hava bölümü · Ücretsiz Wi-Fi · Kredi kartı &amp; temassız ödeme · Ücretsiz park yeri</div></div>
+   </div>
+   <div class="map reveal">
+    <iframe loading="lazy" title="Coffeelin konumu" src="https://www.google.com/maps?q=Coffeelin+Dessert+%26+Coffee+House,+9.+Cad.+7/A,+Emek,+%C3%87ankaya,+Ankara&ll=39.9174032,32.8183158&z=16&output=embed" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer class="site">
+ <div class="container">
+  <div class="foot-grid">
+   <div>
+    <a href="#" class="logo"><span class="script">Coffeelin</span><small>Dessert &amp; Coffee House</small></a>
+    <p style="margin-top:18px;max-width:340px;font-size:.92rem">Emek'te ev yapımı tatlılar ve özenle hazırlanan kahvelerle, her gün ev sıcaklığında bir mola.</p>
+    <div class="socials">
+     <a href="https://www.instagram.com/coffeelin_coffee/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1.1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 3.1a6.7 6.7 0 1 0 0 13.4 6.7 6.7 0 0 0 0-13.4zm0 11a4.3 4.3 0 1 1 0-8.6 4.3 4.3 0 0 1 0 8.6zm6.9-11.3a1.6 1.6 0 1 1-3.1 0 1.6 1.6 0 0 1 3.1 0z"/></svg></a>
+     <a href="https://wa.me/905388341383" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.900.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM12 0a12 12 0 0 0-10.3 18L0 24l6.2-1.6A12 12 0 1 0 12 0z"/></svg></a>
+     <a href="tel:+905388341383" aria-label="Telefon"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></a>
+    </div>
+   </div>
+   <div>
+    <h4>Keşfet</h4>
+    <ul><li><a href="#hakkimizda">Hakkımızda</a></li><li><a href="#menu">Menü</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#yorumlar">Yorumlar</a></li><li><a href="#iletisim">İletişim</a></li></ul>
+   </div>
+   <div>
+    <h4>İletişim</h4>
+    <ul><li>Emek Mah. 9. Cadde 7/A<br>Çankaya / Ankara</li><li><a href="tel:+905388341383">0538 834 13 83</a></li><li>Pzt–Cmt: 11:00 – 23:00</li><li>Pazar: 13:00 – 23:00</li></ul>
+   </div>
+  </div>
+  <div class="copy"><span>© <span id="yr">2026</span> Coffeelin Dessert &amp; Coffee House. Tüm hakları saklıdır.</span><span>Emek, Çankaya – Ankara</span></div>
+ </div>
+</footer>
+
+<a class="fab" href="https://wa.me/905388341383" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM12 0a12 12 0 0 0-10.3 18L0 24l6.2-1.6A12 12 0 1 0 12 0z"/></svg></a>
+
+<script>
+(function(){
+ var B='https://lh3.googleusercontent.com/grass-cs/AABkmL';
+ var P={
+  0:'fgkATr8ftEKvIM29_eqKz07iON460LZVpdeJ1-b3z4V0KTkmlu_3BUyznhOLGjfC-PezBNm7ah-OhZj8WKBBq8DJDN5_EawuYgyIJL6wFxU97q-yEePgJZ3GeMfrzW3F0fewI',
+  2:'eK0d4zQrGbGMiT-ZYO3pxqYRjMUDCF926nr-8qOY6GyCIcME5M6A8WxU0r5Uc-VFHvH2Q8d-ezKKPGwOmY7gGPza-ZyKDxmkIz87GvYS2Yc7oYD2ogNv-xOtNa2-TpegeODfdtZZAnHqI',
+  4:'e5pfxhYeghGrVHBTmSxhnRwavPA4tYIWKvrtq8nvE-Mc5VdBoHocA4Dt3ctrDjtJKIU8vbSxBDo8Eq7r4vgcLBhsHZGJC41ebkG-Dh6b3XdR_ZGerDQZJwF0OAooHC9StM5ZFgpuW7RAg',
+  5:'eJZ21z1V3kUTxTsWnHPCU98Kx6EEwstlWcvqhjrScVQo5_yhYdbUPzcHJtINNI-ecLk-1UZ3tJgF7ESJuGQ9cBJDMQSe_lRIc1Lq004PMx3as5-wkLaZPXdCtgznlBZgw-KUwGTqonNqPQ',
+  6:'dNR0ntPqTFPw8Ld1azBarEifSjmvuZ9ACYqcn7c8RJhLPKDia4GmVQbEhO4u1vTvZ_R3Kktm7VkDGSErumo3vrFhK4f2ppCVrTcAVoXhilX-_Ldev7HwZZ8jvqq7jPi3LjJ5mTZ9l_N4ev',
+  7:'fmr4Cvtp3L2IjBBQs7lvUwbXGSU-0hyFXcg8-h0CH9Vstiswq5_pMRF69fkTthtkbDbYszPNqYh7d5_kyJ5I8zeAHmKcPwyR2mKfssf7PMK7Z-wDrF9SmxaUHYDN3vkFiv3uW8vfqwRFex',
+  8:'dKQXw7-2jaL77rHGrKY7sbN6cU6szDVex8udkMrX1uBVIKDQbnVXXUtFo_80YI0kHilZNq2NgTPVrGnPiqED0lO_IEz6vx6-igmVMpEXCRxOzxfV664vyBAHUjL_Z0puurVXpJdcNQGIPQ',
+  9:'cRyFqsQ6r7e3cJ_rWRxiRxPFWo1SRCpW0GhbOX_RBDqTSy39yV3e6mBe9E7gXGNWyKEHks0unvR2ifnyW-HuG2e0lkjSb81-TAv6V5NhIbBdTMo_Uc354xQGJdkUM5AiubvVTcKrgtBvk',
+  10:'dfiLJ1p8h6ldsh218baRpK6jJdwGNwiBszYPJyMWlb3VLZ9_DnMZ6Kj7_w8_2oC-Tsb_zM56frYDa5WWQjyMGy5gZLfK0sr7BNmRCWMBxb7mZVewmzueolrjMx65pKpJZqY_unHQ',
+  11:'eJW5aMF7s6khh0nB23mnZl6kB0LcamtG0NgGvo3ebfjoG4MkR8fUu5o1H0mMs29P8rEzJ6Q_FboCpfXtr03GC5l0QsylkObownPEZCkhohZY4rM0ZWEIBclLja5NCl_PmK-ITQ',
+  12:'f0WMy_jLB8Q1jFxocWW-AbKOVqJaZw9CZZn1Mk5n67e04QKgcOyYf4a2alGliMRRoufgCONButtjqkZYldDniMnNa6Y_7nMv0Qv0EFJ0mAOxT6UIZDYNB-JWn9Px6guNzfBlQnwyy1GfI',
+  13:'fi4tu3H7acTwWna9npHRWG8G6szAOudUCnMxloTl8B64DEzNafmLk-47ducrg8kVOmvblYplO4xFce0WqeImgkEo9pajB7966oOi3tQjGezPgrSiBonWTNwsghev1fe0TSuVbyjrIUTf4r',
+  14:'dJnMP5xkGEfQrFi6TYI8uY2501ZrRYfkKOCPEHQwAr5CCo_IBywhhJXN7lwiaQghyrTROrJ_JGkmUFe9kJnODM-YFlUqLaoneDTfQvBRQmArWCpeptzhz-_BoR_IDuflKLCuWJ',
+  15:'dvEAOFLNPCwmMiE6s91FbUHeN0lA3amkq58ISLONCjli_ji0N4XivZ5HiYjbQ1Ph01LWozTW3JFELiGdGFk3sH4KkdHyEgm3RZrEI1UzKS5xl8f12IDz113OeuY1k4wCbAePXS',
+  16:'feTD17hI-tnAju3GoG2sWskwR8t8A8gw1hvlHrgnZXENNVp0f0Gu23vzZrv_6ayHGFY70AoYfWoZESeexXAMLYW2qfmu299W1Qfx3JktVOqI1OJUx-bWPW9azQ4L0V4QDgLSwlqFEN1hA'
+ };
+ function u(i,w){return B+P[i]+'=w'+w+'-k-no';}
+ document.querySelectorAll('img[data-p]').forEach(function(im){im.loading='lazy';im.src=u(im.dataset.p,im.dataset.w||800);im.dataset.full=u(im.dataset.p,1800);});
+ var hb=document.querySelector('[data-bg]');hb.style.backgroundImage='url('+u(hb.dataset.bg,1920)+')';
+
+ var nav=document.getElementById('nav');
+ function onScroll(){nav.classList.toggle('scrolled',window.scrollY>40);}
+ window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+ document.getElementById('burger').addEventListener('click',function(){nav.classList.toggle('open');});
+ document.querySelectorAll('#navLinks a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');});});
+
+ document.querySelectorAll('.menu-tab').forEach(function(t){t.addEventListener('click',function(){
+  document.querySelectorAll('.menu-tab').forEach(function(x){x.classList.remove('active');});
+  document.querySelectorAll('.menu-panel').forEach(function(x){x.classList.remove('active');});
+  t.classList.add('active');document.getElementById(t.dataset.tab).classList.add('active');});});
+
+ var lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img'),items=[].slice.call(document.querySelectorAll('#gallery img, .sig img')),cur=0;
+ function show(i){cur=(i+items.length)%items.length;lbImg.src=items[cur].dataset.full;lbImg.alt=items[cur].alt;}
+ items.forEach(function(im,i){im.parentElement.addEventListener('click',function(){show(i);lb.classList.add('open');});});
+ lb.querySelector('.lb-close').onclick=function(){lb.classList.remove('open');};
+ lb.querySelector('.lb-prev').onclick=function(e){e.stopPropagation();show(cur-1);};
+ lb.querySelector('.lb-next').onclick=function(e){e.stopPropagation();show(cur+1);};
+ lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('open');});
+ document.addEventListener('keydown',function(e){if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+
+ var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});
+ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+
+ try{
+  var parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Istanbul',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());
+  var map={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6},d,h,m;
+  parts.forEach(function(p){if(p.type==='weekday')d=map[p.value];if(p.type==='hour')h=+p.value;if(p.type==='minute')m=+p.value;});
+  var row=document.querySelector('#hours tr[data-d="'+d+'"]');if(row)row.classList.add('today');
+  var now=h*60+m,open=(d===0?13:11)*60,close=23*60,st=document.getElementById('status');
+  if(now>=open&&now<close){st.querySelector('span').textContent='Şu an açık · 23:00’e kadar';}
+  else{st.classList.add('closed');st.querySelector('span').textContent='Şu an kapalı · '+(now<open?(d===0?'13:00':'11:00')+'’de açılıyor':'Yarın açılıyor');}
+ }catch(e){}
+ document.getElementById('yr').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
