@@ -151,6 +151,28 @@ h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.15
 .qrm-info p{font-size:.84rem;color:var(--muted);line-height:1.45;margin-top:3px}
 .qrm-price{font-weight:700;color:var(--gold);white-space:nowrap;font-size:1rem;text-align:right}
 .qrm-note{text-align:center;color:var(--muted);font-size:.88rem;margin-top:10px}
+.qrm-item{align-items:flex-start}
+.qrm-item .qrm-price{padding-top:2px}
+.qrm-ing{font-size:.78rem!important;color:var(--muted);margin-top:6px!important}
+.qrm-ing b{color:var(--brown);font-weight:600}
+.qrm-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.qrm-tag{font-size:.7rem;font-weight:700;line-height:1;padding:5px 9px;border-radius:30px;white-space:nowrap}
+.qrm-tag.kcal{background:var(--sand);color:var(--brown)}
+.qrm-tag.al{background:#fbe9e4;color:#a33a1f}
+.qrm-tag.al.trace{background:#fdf3ef;color:#b8644d;font-weight:600}
+.qrm-tag.ok{background:#e7f2eb;color:#2d6b4f}
+.qrm-filter-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:-14px 0 34px}
+.qrm-filter-label{font-size:.82rem;font-weight:700;color:var(--brown)}
+.qrm-filter{display:flex;flex-wrap:wrap;gap:8px}
+.qrm-fchip{padding:6px 13px;border-radius:30px;border:1.5px dashed var(--latte);background:transparent;font:600 .78rem 'Manrope',sans-serif;color:var(--muted);cursor:pointer;transition:.2s}
+.qrm-fchip.on{background:#a33a1f;border:1.5px solid #a33a1f;color:#fff}
+#qrmFilterInfo{width:100%;color:#a33a1f;font-size:.8rem;font-weight:600}
+#qrmFilterInfo:empty{display:none}
+.is-hidden{display:none!important}
+.qrm-legend{background:var(--cream);border:1px solid var(--sand);border-radius:var(--radius);padding:26px 30px;font-size:.85rem;color:var(--muted);line-height:1.6}
+.qrm-legend h4{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--espresso);margin-bottom:10px}
+.qrm-legend p{margin-bottom:8px}.qrm-legend p:last-child{margin-bottom:0}
+.qrm-legend b{color:var(--brown)}
 
 /* GALLERY */
 .gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:14px}
@@ -375,11 +397,22 @@ footer.site a:hover{color:var(--gold-2)}
   <div class="section-head reveal">
    <span class="eyebrow">QR Menü</span>
    <h2>Menümüz</h2>
-   <p>Tüm ürünlerimiz ve güncel fiyatlarımız. Fiyatlar Türk Lirası (₺) cinsindendir.</p>
+   <p>Tüm ürünlerimiz, güncel fiyatlarımız, içindekiler, yaklaşık kalori ve alerjen bilgileri. Fiyatlar Türk Lirası (₺) cinsindendir.</p>
   </div>
   <nav class="qrm-cats" id="qrmCats" aria-label="Menü kategorileri"></nav>
+  <div class="qrm-filter-wrap">
+   <span class="qrm-filter-label">Alerjen filtresi:</span>
+   <div class="qrm-filter" id="qrmFilter" role="group" aria-label="Alerjen filtresi"></div>
+   <small id="qrmFilterInfo" aria-live="polite"></small>
+  </div>
   <div id="qrmBody"></div>
-  <p class="qrm-note">Tatlı çeşitlerimiz güne göre değişebilir. Alerjen bilgisi için lütfen bize danışın.</p>
+  <div class="qrm-legend">
+   <h4>Kalori ve Alerjen Bilgilendirmesi</h4>
+   <p><b>kcal</b> değerleri yaklaşıktır; standart porsiyon, tam yağlı süt ve ilave şekersiz servis için hesaplanmıştır. Bardak boyu, süt tercihi ve ilave şeker / şurup ile değişir. "A / B" şeklindeki değerler sırasıyla iki çeşidi gösterir (ör. Mocha / White Mocha).</p>
+   <p><b>(iz)</b>: Tarifte doğrudan bulunmasa da kullanılan sos, şurup veya hazır karışımlarda eser miktarda bulunabilir. Süt içeren içecekler laktoz içerir.</p>
+   <p>Alerjen bilgileri standart tariflerimize göre hazırlanmıştır; kullanılan marka ve tedarikçiye göre değişebilir. Tüm ürünler aynı mutfakta hazırlandığından çapraz bulaşma riski tamamen ortadan kaldırılamaz. Tatlı çeşitlerimiz güne göre değişebilir.</p>
+   <p><b>Gıda alerjiniz veya intoleransınız varsa lütfen sipariş vermeden önce bize bildiriniz.</b></p>
+  </div>
  </div>
 </section>
 
@@ -625,13 +658,100 @@ footer.site a:hover{color:var(--gold-2)}
   ['Ekstra Şurup','Dilediğiniz aromalı şurup','40']
  ]]
  ];
+ // İçindekiler, yaklaşık kalori ve alerjenler. Alerjen kodları: s=Süt, g=Gluten, y=Yumurta, f=Sert kabuklu, so=Soya, su=Susam; sonunda "?" olanlar iz miktarda bulunabilir.
+ var AL={s:'Süt',g:'Gluten',y:'Yumurta',f:'Sert kabuklu',so:'Soya',su:'Susam'};
+ var N={
+  'Americano':['Espresso, sıcak su','10',[]],
+  'Filtre Kahve':['Filtre kahve, sıcak su','5',[]],
+  'Sütlü Filtre':['Filtre kahve, süt','60',['s']],
+  'Latte':['Espresso, buharla ısıtılmış süt','190',['s']],
+  'Mocha / White Mocha':['Espresso, süt, çikolata / beyaz çikolata sosu','290 / 360',['s','so?']],
+  'Berry Mocha / Berry White Mocha':['Espresso, süt, çikolata / beyaz çikolata sosu, orman meyveli şurup','320 / 390',['s','so?']],
+  'Caramel Latte':['Espresso, süt, karamel şurubu','250',['s']],
+  'Salted Caramel Latte':['Espresso, süt, tuzlu karamel şurubu','260',['s']],
+  'Toffee Nut Latte':['Espresso, süt, toffee nut şurubu','250',['s','f?']],
+  'Vanilla Latte':['Espresso, süt, vanilya şurubu','240',['s']],
+  'Pumpkin Spice Latte':['Espresso, süt, balkabağı baharatlı şurup (tarçın, zencefil, muskat)','280',['s']],
+  'Caramel Macchiato':['Espresso, süt, vanilya şurubu, karamel sos','250',['s']],
+  'Flat White':['Double espresso, ince köpüklü süt','130',['s']],
+  'Cortado':['Espresso, az miktarda ılık süt','70',['s']],
+  'Cappuccino':['Espresso, süt, yoğun süt köpüğü','130',['s']],
+  'Single Espresso':['Tek shot espresso','2',[]],
+  'Double Espresso':['Çift shot espresso','5',[]],
+  'Iced Americano':['Espresso, soğuk su, buz','15',[]],
+  'Iced Filtre':['Filtre kahve, buz','5',[]],
+  'Iced Sütlü Filtre':['Filtre kahve, soğuk süt, buz','50',['s']],
+  'Iced Latte':['Espresso, soğuk süt, buz','130',['s']],
+  'Iced Mocha / White Mocha':['Espresso, süt, çikolata / beyaz çikolata sosu, buz','240 / 300',['s','so?']],
+  'Iced Berry Mocha / Berry White Mocha':['Espresso, süt, (beyaz) çikolata sosu, orman meyveli şurup, buz','270 / 330',['s','so?']],
+  'Iced Caramel Latte':['Espresso, süt, karamel şurubu, buz','200',['s']],
+  'Iced Salted Caramel Latte':['Espresso, süt, tuzlu karamel şurubu, buz','210',['s']],
+  'Iced Toffee Nut Latte':['Espresso, süt, toffee nut şurubu, buz','200',['s','f?']],
+  'Iced Vanilla Latte':['Espresso, süt, vanilya şurubu, buz','190',['s']],
+  'Türk Kahvesi':['Türk kahvesi, su, isteğe göre şeker','5 (şekerli 25)',[]],
+  'Damla Sakızlı Türk Kahvesi':['Türk kahvesi, damla sakızı, su, isteğe göre şeker','5 (şekerli 25)',[]],
+  'Dibek Kahvesi':['Dibek kahvesi karışımı (kahve, kakao, süt tozu), su','50',['s','f?']],
+  'Matcha Latte':['Matcha (yeşil çay tozu), süt','200',['s']],
+  'Iced Matcha Latte':['Matcha (yeşil çay tozu), soğuk süt, buz','150',['s']],
+  'Sıcak Çikolata':['Süt, kakao / çikolata, şeker','350',['s','so?']],
+  'Salep':['Süt, salep tozu (salep, şeker, nişasta), tarçın','280',['s','g?']],
+  'Chai Tea Latte':['Siyah çay, baharat karışımı (tarçın, kakule, zencefil, karanfil), süt','230',['s']],
+  'Limonata':['Taze limon, şeker, su, buz','150',[]],
+  'Cool Lime':['Lime, taze nane, şeker şurubu, buz','120',[]],
+  'Berry Hibiscus':['Hibiskus çayı, orman meyveleri, şurup, buz','110',[]],
+  'Coca-Cola / Sprite':['Gazlı içecek (kutu / şişe)','140 / 100',[]],
+  'Fuse Tea':['Soğuk çay içeceği (şişe / kutu)','80',[]],
+  'Meyveli Soda':['Maden suyu, meyve aroması','50',[]],
+  'Maden Suyu':['Doğal mineralli su','0',[]],
+  'Su':['İçme suyu','0',[]],
+  'Demleme Çay':['Demlenmiş siyah çay','2 (şekersiz)',[]],
+  'Bitki Çayı Çeşitleri':['Kurutulmuş bitki ve meyve karışımları (çeşide göre)','2 (şekersiz)',[]],
+  'Cheesecake':['Bisküvi tabanı, krem peynir, krema, yumurta, şeker, tereyağı','450',['s','g','y']],
+  'Tiramisu':['Kedi dili bisküvi, espresso, mascarpone, yumurta, şeker, kakao','400',['s','g','y']],
+  'Marlenka':['Un, bal, tereyağı, yumurta, şeker, krema, ceviz','420',['s','g','y','f']],
+  'Latte Pasta':['Pandispanya, kahveli krema, fındık','400',['s','g','y','f']],
+  'Mozaik Pasta':['Bisküvi, kakao, çikolata, tereyağı, süt','380',['s','g','so?','f?']],
+  'Sufle':['Bitter çikolata, tereyağı, yumurta, un, şeker','450',['s','g','y','so?']],
+  'Havuçlu Kek':['Havuç, un, yumurta, şeker, sıvı yağ, tarçın, ceviz','350',['g','y','f','s?']],
+  'Apple Cinnamon':['Hamur (un, tereyağı, süt, yumurta), elma, tarçın, şeker','380',['s','g','y']],
+  'Berliner':['Mayalı hamur (un, süt, yumurta, tereyağı), dolgu, pudra şekeri','350',['s','g','y']],
+  'Roll Kruvasan':['Un, tereyağı, süt, yumurta, maya, şeker','380',['s','g','y']],
+  'Poğaça':['Un, yoğurt, peynir, yumurta, tereyağı, susam / çörek otu','250',['s','g','y','su?']],
+  'Peynirli Sandviç':['Ekmek, beyaz peynir / kaşar, domates, yeşillik','350',['s','g','su?']],
+  'Dana Sandviç':['Ekmek, dana eti, peynir, sebzeler, sos','450',['s','g','y?','su?']],
+  'Protein Bar':['Paketli ürün – içerik markaya göre değişir','~200 (ambalaja bakınız)',['s','so','g','f']],
+  'Ekstra Shot':['Bir shot espresso','+2',[]],
+  'Ekstra Şurup':['Aromalı şurup (çeşide göre)','+30',['f?']]
+ };
+ function alHtml(a){
+  if(!a.length)return '<span class="qrm-tag ok">Alerjen içermez</span>';
+  return a.map(function(c){var t=c.slice(-1)==='?';return '<span class="qrm-tag al'+(t?' trace':'')+'">'+AL[c.replace('?','')]+(t?' (iz)':'')+'</span>';}).join('');
+ }
+ function kcalTxt(k){return (/^[~+]/.test(k)?k:'~'+k)+' kcal';}
+
  var qc=document.getElementById('qrmCats'),qb=document.getElementById('qrmBody');
  M.forEach(function(g,gi){
   var b=document.createElement('button');b.type='button';b.className='qrm-cat'+(gi?'':' active');b.textContent=g[1];
   b.addEventListener('click',function(){document.getElementById('m-'+g[0]).scrollIntoView({behavior:'smooth'});});qc.appendChild(b);
   var h='<div class="qrm-group" id="m-'+g[0]+'"><h3>'+g[1]+(g[2]?' <small>'+g[2]+'</small>':'')+'</h3><div class="qrm-list">';
-  g[3].forEach(function(it){h+='<div class="qrm-item"><div class="qrm-thumb">'+(it[3]!=null?'<img loading="lazy" src="'+u(it[3],240)+'" alt="'+it[0]+'">':it[0].charAt(0))+'</div><div class="qrm-info"><h4>'+it[0]+'</h4><p>'+it[1]+'</p></div><div class="qrm-price">'+it[2]+' ₺</div></div>';});
+  g[3].forEach(function(it){
+   var n=N[it[0]],ex='',codes='';
+   if(n){codes=n[2].map(function(c){return c.replace('?','');}).join(' ');ex='<p class="qrm-ing"><b>İçindekiler:</b> '+n[0]+'</p><div class="qrm-tags"><span class="qrm-tag kcal">'+kcalTxt(n[1])+'</span>'+alHtml(n[2])+'</div>';}
+   h+='<div class="qrm-item" data-al="'+codes+'"><div class="qrm-thumb">'+(it[3]!=null?'<img loading="lazy" src="'+u(it[3],240)+'" alt="'+it[0]+'">':it[0].charAt(0))+'</div><div class="qrm-info"><h4>'+it[0]+'</h4><p>'+it[1]+'</p>'+ex+'</div><div class="qrm-price">'+it[2]+' ₺</div></div>';
+  });
   qb.insertAdjacentHTML('beforeend',h+'</div></div>');
+ });
+ var qf=document.getElementById('qrmFilter'),excl={};
+ Object.keys(AL).forEach(function(c){
+  var b=document.createElement('button');b.type='button';b.className='qrm-fchip';b.textContent=AL[c]+' içermesin';b.setAttribute('aria-pressed','false');
+  b.addEventListener('click',function(){
+   excl[c]=!excl[c];b.classList.toggle('on',excl[c]);b.setAttribute('aria-pressed',excl[c]);
+   var hidden=0;
+   qb.querySelectorAll('.qrm-item').forEach(function(el){var a=el.dataset.al.split(' ');var hide=a.some(function(x){return excl[x];});el.classList.toggle('is-hidden',hide);if(hide)hidden++;});
+   qb.querySelectorAll('.qrm-group').forEach(function(gr){gr.classList.toggle('is-hidden',!gr.querySelector('.qrm-item:not(.is-hidden)'));});
+   document.getElementById('qrmFilterInfo').textContent=hidden?hidden+' ürün gizlendi (iz miktarda içerenler dahil)':'';
+  });
+  qf.appendChild(b);
  });
  var chips=qc.children;
  var gio=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;var i=[].indexOf.call(qb.children,en.target);[].forEach.call(chips,function(c,j){c.classList.toggle('active',i===j);});qc.scrollLeft=chips[i].offsetLeft-qc.offsetLeft-20;});},{rootMargin:'-35% 0px -60% 0px'});
