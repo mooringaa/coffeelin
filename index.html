@@ -55,6 +55,9 @@ h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.15
 .nav.scrolled .nav-links a:not(.btn){color:var(--espresso)}
 .nav-links .btn{padding:10px 22px}
 .nav-extra{display:none}
+.nav-links a{white-space:nowrap}
+@media (min-width:821px) and (max-width:1220px){.nav-links{gap:18px}.nav-links a{font-size:.86rem}.nav-links .btn{padding:9px 16px}}
+@media (min-width:821px) and (max-width:960px){.nav-links{gap:13px}.nav-links a{font-size:.8rem}.nav-links .btn{padding:8px 12px}.logo .script{font-size:1.9rem}.logo small{display:none}}
 .burger{display:none;background:none;border:0;cursor:pointer;width:34px;height:26px;position:relative}
 .burger span{position:absolute;left:0;width:100%;height:2px;background:#fff;transition:.3s}
 .burger span:nth-child(1){top:4px}.burger span:nth-child(2){top:12px}.burger span:nth-child(3){top:20px}
@@ -378,6 +381,7 @@ footer.site a:hover{color:var(--gold-2)}
  .nav-links .btn{justify-content:center;width:100%;margin-top:30px;padding:16px}
  .nav-links li.rez-li+li .btn{margin-top:12px}
  .nav.open .nav-links li:nth-child(8){transition-delay:.41s}
+ .nav.open .nav-links li:nth-child(9){transition-delay:.46s}
  .nav-extra{display:block;margin-top:22px;text-align:center;color:rgba(255,255,255,.6);font-size:.85rem;line-height:1.8}
  .nav-links .nav-extra a{display:inline;color:var(--gold-2);font-family:inherit;font-size:inherit;font-weight:600;padding:0;border:0}
  .nav-links .nav-extra a::before{content:none}
@@ -414,6 +418,7 @@ footer.site a:hover{color:var(--gold-2)}
    <li><a href="#qr-menu">QR Menü</a></li>
    <li><a href="#galeri">Galeri</a></li>
    <li><a href="#yorumlar">Yorumlar</a></li>
+   <li><a href="#sss">SSS</a></li>
    <li><a href="#iletisim">İletişim</a></li>
    <li class="rez-li"><a href="#rezervasyon" class="btn btn-outline" data-rez>Rezervasyon Yap</a></li>
    <li><a href="tel:+905388341383" class="btn btn-gold">Hemen Ara</a></li>
