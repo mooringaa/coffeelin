@@ -828,7 +828,7 @@ footer.site a:hover{color:var(--gold-2)}
   ['Chai Tea Latte','Baharatlı çay ve süt','230'],
   ['Limonata','Ferahlatıcı limonata','200'],
   ['Cool Lime','Limeli, ferahlatıcı soğuk içecek','195'],
-  ['Berry Hibiscus','Orman meyveli hibiskus soğuk içecek','210'],
+  ['Berry Hibiscus','Orman meyveli hibiskus soğuk içecek','210','img/menu-berry-hibiscus.jpg'],
   ['Coca-Cola / Sprite','Soğuk gazlı içecek','120'],
   ['Fuse Tea','Soğuk çay','110'],
   ['Meyveli Soda','Meyve aromalı maden suyu','90'],
@@ -937,7 +937,7 @@ footer.site a:hover{color:var(--gold-2)}
   g[3].forEach(function(it){
    var n=N[it[0]],ex='',codes='';
    if(n){codes=n[2].map(function(c){return c.replace('?','');}).join(' ');ex='<p class="qrm-ing"><b>İçindekiler:</b> '+n[0]+'</p><div class="qrm-tags"><span class="qrm-tag kcal">'+kcalTxt(n[1])+'</span>'+alHtml(n[2])+'</div>';}
-   h+='<div class="qrm-item" data-al="'+codes+'"><div class="qrm-thumb">'+(it[3]!=null?'<img loading="lazy" src="'+u(it[3],240)+'" alt="'+it[0]+'">':it[0].charAt(0))+'</div><div class="qrm-info"><h4>'+it[0]+'</h4><p>'+it[1]+'</p>'+ex+'</div><div class="qrm-price">'+it[2]+' ₺</div></div>';
+   h+='<div class="qrm-item" data-al="'+codes+'"><div class="qrm-thumb">'+(it[3]!=null?'<img loading="lazy" src="'+(typeof it[3]==='string'?it[3]:u(it[3],240))+'" alt="'+it[0]+'">':it[0].charAt(0))+'</div><div class="qrm-info"><h4>'+it[0]+'</h4><p>'+it[1]+'</p>'+ex+'</div><div class="qrm-price">'+it[2]+' ₺</div></div>';
   });
   qb.insertAdjacentHTML('beforeend',h+'</div></div>');
  });
