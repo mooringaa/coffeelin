@@ -18,7 +18,6 @@ window.CL_CONFIG={
  ADS_LABELS:{phone:'',whatsapp:'',reservation:'',order:''}, // Ads dönüşüm etiketleri
  REVIEW_URL:'https://maps.app.goo.gl/4QbdQwsqaEZY2prj8',   // Google yorum bağlantısı
  DUYURU:'',            // Üstteki duyuru bandı yazısı (boşsa görünmez)
- PAKET_SERVIS:true,    // Sepette "Paket servis" seçeneği görünsün mü
  WHATSAPP:'905388341383',
  SHEET_ID:'12j-pdyJ5CHSmlbC6UOqutnowFZWxICVAl2x2pR82mOQ' // Menüyü yöneten Google E-Tablo
 };
@@ -317,45 +316,26 @@ footer.site a:hover{color:var(--gold-2)}
 .consent .btn{padding:10px 18px;font-size:.85rem}
 .consent .btn-ghost{border-color:rgba(255,255,255,.35)}
 .foot-link{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;text-decoration:underline;opacity:.8}
-/* sepet */
-.qrm-item.sold{opacity:.55}
-.qrm-sold{display:inline-block;vertical-align:middle;font:700 .66rem 'DM Sans',sans-serif;letter-spacing:.04em;text-transform:uppercase;background:var(--espresso);color:#fff;border-radius:30px;padding:4px 8px;margin-left:6px}
-.qrm-add{margin-top:8px;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold);background:#fff;color:var(--gold);font-size:1.25rem;line-height:1;cursor:pointer;transition:.2s;display:grid;place-items:center;margin-left:auto}
-.qrm-add:hover{background:var(--gold);color:#fff}
-.qrm-add.pop{animation:addpop .35s ease}
-@keyframes addpop{50%{transform:scale(1.25)}}
-.cartbar{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);z-index:45;background:var(--espresso);color:#fff;border:0;border-radius:50px;padding:14px 22px;display:flex;align-items:center;gap:14px;font:600 .92rem 'DM Sans',sans-serif;box-shadow:0 16px 40px -12px rgba(0,0,0,.55);cursor:pointer;transition:transform .35s ease;max-width:calc(100% - 110px);white-space:nowrap}
-.cartbar.show{transform:translate(-50%,0)}
-.cartbar b{background:var(--gold);border-radius:50px;padding:3px 10px;font-size:.8rem}
-.cartbar span.go{color:var(--gold-2)}
-body.menu-open .cartbar{opacity:0;pointer-events:none}
-.cart-list{display:grid;gap:10px}
-.cart-row{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--sand);border-radius:12px;padding:10px 12px}
-.cart-row .nm{flex:1;font-weight:600;font-size:.92rem;line-height:1.3}
-.cart-row .nm small{display:block;color:var(--muted);font-weight:500}
-.cart-row .pr{font-weight:700;color:var(--gold);font-size:.9rem;white-space:nowrap}
-.qty{display:flex;align-items:center;border:1.5px solid var(--latte);border-radius:30px;overflow:hidden}
-.qty button{width:30px;height:30px;border:0;background:var(--sand);color:var(--brown);cursor:pointer;font-size:1rem}
-.qty output{min-width:26px;text-align:center;font-weight:700;font-size:.9rem}
-.cart-total{display:flex;justify-content:space-between;font-weight:700;font-size:1.05rem;padding:4px 2px}
-.cart-empty{text-align:center;color:var(--muted);padding:20px 0}
-.var-opts{display:grid;gap:10px}
-.var-opts button{display:flex;justify-content:space-between;padding:14px 16px;border-radius:12px;border:1.5px solid var(--latte);background:#fff;font:600 .95rem 'DM Sans',sans-serif;color:var(--espresso);cursor:pointer}
-.var-opts button:hover{border-color:var(--gold);background:var(--cream)}
-.var-opts button span{color:var(--gold)}
 .rez .when{display:none}
 .rez .when.show{display:block}
-/* sipariş & hediye bölümü */
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.svc-card{background:var(--white);border:1px solid var(--sand);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;gap:10px;transition:box-shadow .3s,transform .3s}
-.svc-card:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
-.svc-card .ic{font-size:1.9rem}
-.svc-card h3{font-size:1.4rem}
-.svc-card p{color:var(--muted);font-size:.95rem;flex:1}
-.svc-card .btn{align-self:flex-start;margin-top:6px}
-.amounts{display:flex;flex-wrap:wrap;gap:8px}
-@media (max-width:820px){.svc-grid{grid-template-columns:1fr}}
-@media (max-width:520px){.cartbar{left:16px;transform:translate(0,140%);max-width:calc(100% - 100px);padding:13px 16px;gap:10px}.cartbar.show{transform:none}}
+
+/* sadakat kartı */
+.loyal{background:var(--sand)}
+.loyal-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:50px;align-items:center}
+.lcard{background:radial-gradient(circle at 90% 0,rgba(212,169,90,.28),transparent 55%),var(--espresso);color:#fff;border-radius:22px;padding:30px 30px 26px;box-shadow:var(--shadow);aspect-ratio:85/55;display:flex;flex-direction:column;justify-content:space-between;max-width:520px;width:100%;margin:0 auto;transform:rotate(-2deg)}
+.lcard .top{display:flex;justify-content:space-between;align-items:flex-start}
+.lcard .script{font-size:2.3rem;color:var(--gold-2);line-height:1}
+.lcard .top small{font-size:.62rem;letter-spacing:.25em;opacity:.7;text-transform:uppercase;margin-top:6px}
+.lrow{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;align-items:center}
+.lrow+.lrow{margin-top:10px}
+.lrow span{aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(255,255,255,.35);display:grid;place-items:center;font-size:.95rem}
+.lrow span.on{border:0;background:var(--gold)}
+.lrow span.free{border:1.5px solid var(--gold-2);color:var(--gold-2);font:700 .52rem 'DM Sans',sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.lsteps{display:grid;gap:16px;margin-top:26px}
+.lstep{display:flex;gap:14px;align-items:flex-start}
+.lstep b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#fff;display:grid;place-items:center;font-size:.9rem}
+.lstep p{color:var(--brown)}
+@media (max-width:860px){.loyal-grid{grid-template-columns:1fr;gap:34px}.lcard{transform:none;padding:22px}.lcard .script{font-size:1.8rem}}
 
 /* REZERVASYON */
 .btn-outline{border-color:var(--gold-2);color:#fff;background:transparent}
@@ -486,7 +466,7 @@ body.menu-open .cartbar{opacity:0;pointer-events:none}
 }
 </style>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wi-Fi var mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, misafirlerimiz için ücretsiz Wi-Fi var. Bağlantı bilgisini bize sormanız yeterli. Kahvenizi yudumlarken rahatça internete bağlanabilirsiniz."}}, {"@type": "Question", "name": "Priz var mı, laptopla çalışmaya uygun mu?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, prizlerimiz var. Sakin ve rahat ortamımız ders çalışmak, ödev yapmak ya da laptopla çalışmak için çok uygun. Kahvenizi ve tatlınızı alın, gönül rahatlığıyla çalışın."}}, {"@type": "Question", "name": "Evcil hayvan kabul ediyor musunuz?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, evcil hayvan dostuyuz. Can dostlarınızla birlikte gelebilir, kahvenizin keyfini onlarla çıkarabilirsiniz. Patili misafirlerimizi her zaman memnuniyetle karşılıyoruz."}}, {"@type": "Question", "name": "Yakında park yeri var mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, kafemizin yakınında, sokak üzerinde park yeri mevcut. Arabayla geliyorsanız aracınızı sokak üzerine park edip birkaç adımda bize ulaşabilirsiniz. Konumumuz için aşağıdaki haritaya göz atabilirsiniz."}}, {"@type": "Question", "name": "Sigara içilebilir mi?", "acceptedAnswer": {"@type": "Answer", "text": "Açık hava bölümümüzde sigara içilebilir. İç mekânımız sigarasızdır; böylece sigara içmeyen misafirlerimiz de içeride rahatça oturabilir."}}, {"@type": "Question", "name": "Dışarıdan pasta getirebilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, kutlamalarınız için dışarıdan pasta getirebilirsiniz. Kafemizde pasta ve süsleme hizmeti bulunmuyor; kendi pastanızı ve balon, isim yazısı, mum gibi süslemelerinizi getirip masanızı dilediğiniz gibi hazırlayabilirsiniz. Kalabalık bir kutlama planlıyorsanız önceden rezervasyon yapmanızı öneririz."}}, {"@type": "Question", "name": "Rezervasyon yapabilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Rezervasyon formunu doldurup WhatsApp'tan gönderebilir ya da 0538 834 13 83'ü arayabilirsiniz. Formda kişi sayısını, tarihi, saati ve varsa özel kutlamanızı belirtmeniz yeterli. Rezervasyonunuz, size dönüş yaptığımızda kesinleşir."}}, {"@type": "Question", "name": "Çalışma saatleriniz nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Pazartesi–Cumartesi 11:00–23:00, Pazar 13:00–23:00 arası açığız; yani haftanın her günü sizi bekliyoruz. Şu an açık olup olmadığımızı aşağıdaki iletişim bölümünden görebilirsiniz."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wi-Fi var mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, misafirlerimiz için ücretsiz Wi-Fi var. Bağlantı bilgisini bize sormanız yeterli. Kahvenizi yudumlarken rahatça internete bağlanabilirsiniz."}}, {"@type": "Question", "name": "Priz var mı, laptopla çalışmaya uygun mu?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, prizlerimiz var. Sakin ve rahat ortamımız ders çalışmak, ödev yapmak ya da laptopla çalışmak için çok uygun. Kahvenizi ve tatlınızı alın, gönül rahatlığıyla çalışın."}}, {"@type": "Question", "name": "Evcil hayvan kabul ediyor musunuz?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, evcil hayvan dostuyuz. Can dostlarınızla birlikte gelebilir, kahvenizin keyfini onlarla çıkarabilirsiniz. Patili misafirlerimizi her zaman memnuniyetle karşılıyoruz."}}, {"@type": "Question", "name": "Yakında park yeri var mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, kafemizin yakınında, sokak üzerinde park yeri mevcut. Arabayla geliyorsanız aracınızı sokak üzerine park edip birkaç adımda bize ulaşabilirsiniz. Konumumuz için aşağıdaki haritaya göz atabilirsiniz."}}, {"@type": "Question", "name": "Sigara içilebilir mi?", "acceptedAnswer": {"@type": "Answer", "text": "Açık hava bölümümüzde sigara içilebilir. İç mekânımız sigarasızdır; böylece sigara içmeyen misafirlerimiz de içeride rahatça oturabilir."}}, {"@type": "Question", "name": "Dışarıdan pasta getirebilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, kutlamalarınız için dışarıdan pasta getirebilirsiniz. Kafemizde pasta ve süsleme hizmeti bulunmuyor; kendi pastanızı ve balon, isim yazısı, mum gibi süslemelerinizi getirip masanızı dilediğiniz gibi hazırlayabilirsiniz. Kalabalık bir kutlama planlıyorsanız önceden rezervasyon yapmanızı öneririz."}}, {"@type": "Question", "name": "Rezervasyon yapabilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Rezervasyon formunu doldurup WhatsApp'tan gönderebilir ya da 0538 834 13 83'ü arayabilirsiniz. Formda kişi sayısını, tarihi, saati ve varsa özel kutlamanızı belirtmeniz yeterli. Rezervasyonunuz, size dönüş yaptığımızda kesinleşir."}}, {"@type": "Question", "name": "Sadakat kartınız var mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Kasadan isteyeceğiniz sadakat kartına her kahve ve her tatlı için bir damga basıyoruz; 8. kahveniz ve 8. tatlınız bizden."}}, {"@type": "Question", "name": "Çalışma saatleriniz nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Pazartesi–Cumartesi 11:00–23:00, Pazar 13:00–23:00 arası açığız; yani haftanın her günü sizi bekliyoruz. Şu an açık olup olmadığımızı aşağıdaki iletişim bölümünden görebilirsiniz."}}]}
 </script>
 </head>
 <body>
@@ -649,17 +629,23 @@ body.menu-open .cartbar{opacity:0;pointer-events:none}
  </div>
 </section>
 
-<section class="section" id="siparis">
- <div class="container">
-  <div class="section-head reveal">
-   <span class="eyebrow">Sipariş &amp; Hediye</span>
-   <h2>Coffeelin her yerde yanınızda</h2>
-   <p>Masanızdan sipariş verin, gelip alın, ofisinize toplu sipariş verin ya da sevdiklerinize bir kahve ısmarlayın.</p>
+<section class="section loyal" id="sadakat">
+ <div class="container loyal-grid">
+  <div class="reveal">
+   <span class="eyebrow">Sadakat Kartı</span>
+   <h2 style="font-size:clamp(2rem,4vw,2.9rem);margin-bottom:14px">8. kahveniz ve 8. tatlınız bizden</h2>
+   <p style="color:var(--muted)">Coffeelin'e her gelişiniz kartınıza işlenir. Kahvelerinizi ve tatlılarınızı ayrı ayrı biriktirin, 8. kahveniz ve 8. tatlınız bizden olsun.</p>
+   <div class="lsteps">
+    <div class="lstep"><b>1</b><p>Sadakat kartınızı kasadan isteyin.</p></div>
+    <div class="lstep"><b>2</b><p>Aldığınız her kahve ve her tatlı için kartınıza bir damga basalım.</p></div>
+    <div class="lstep"><b>3</b><p>7 kahve damgasında 8. kahveniz, 7 tatlı damgasında 8. tatlınız bizden.</p></div>
+   </div>
   </div>
-  <div class="svc-grid">
-   <div class="svc-card reveal"><div class="ic">🛍️</div><h3>Masadan &amp; gel-al sipariş</h3><p>Menüden ürünlerinizi seçin, siparişiniz WhatsApp'tan hazır mesaj olarak bize gelsin. Masanızdan sipariş verebilir ya da gelip alabilirsiniz.</p><a href="#qr-menu" class="btn btn-gold">Menüden Seç</a></div>
-   <div class="svc-card reveal"><div class="ic">💼</div><h3>Ofis &amp; toplu sipariş</h3><p>Toplantılarınız, ekibiniz ya da misafirleriniz için kahve ve tatlı siparişi. İhtiyacınızı yazın, size dönüş yapalım.</p><button type="button" class="btn btn-dark" data-open="bulk">Toplu Sipariş Ver</button></div>
-   <div class="svc-card reveal"><div class="ic">🎁</div><h3>Hediye çeki</h3><p>Sevdiklerinize Coffeelin'de bir kahve, bir tatlı ısmarlayın. Tutarı siz belirleyin, gerisini birlikte ayarlayalım.</p><button type="button" class="btn btn-dark" data-open="gift">Hediye Çeki Al</button></div>
+  <div class="reveal">
+   <div class="lcard" aria-label="Örnek sadakat kartı">
+    <div class="top"><span class="script">Coffeelin</span><small>Sadakat Kartı</small></div>
+    <div><div class="lrow"><span class="on">☕</span><span class="on">☕</span><span class="on">☕</span><span class="on">☕</span><span class="on">☕</span><span class="">☕</span><span class="">☕</span><span class="free">Bizden</span></div><div class="lrow"><span class="on">🍰</span><span class="on">🍰</span><span class="on">🍰</span><span class="">🍰</span><span class="">🍰</span><span class="">🍰</span><span class="">🍰</span><span class="free">Bizden</span></div></div>
+   </div>
   </div>
  </div>
 </section>
@@ -720,6 +706,7 @@ body.menu-open .cartbar{opacity:0;pointer-events:none}
    <details><summary>Sigara içilebilir mi?</summary><p>Açık hava bölümümüzde sigara içilebilir. İç mekânımız sigarasızdır; böylece sigara içmeyen misafirlerimiz de içeride rahatça oturabilir.</p></details>
    <details><summary>Dışarıdan pasta getirebilir miyim?</summary><p>Evet, kutlamalarınız için dışarıdan pasta getirebilirsiniz. Kafemizde pasta ve süsleme hizmeti bulunmuyor; kendi pastanızı ve balon, isim yazısı, mum gibi süslemelerinizi getirip masanızı dilediğiniz gibi hazırlayabilirsiniz. Kalabalık bir kutlama planlıyorsanız önceden rezervasyon yapmanızı öneririz.</p></details>
    <details><summary>Rezervasyon yapabilir miyim?</summary><p>Evet. <a href="#rezervasyon" data-rez>Rezervasyon formunu</a> doldurup WhatsApp'tan gönderebilir ya da <a href="tel:+905388341383">0538 834 13 83</a>'ü arayabilirsiniz. Formda kişi sayısını, tarihi, saati ve varsa özel kutlamanızı belirtmeniz yeterli. Rezervasyonunuz, size dönüş yaptığımızda kesinleşir.</p></details>
+   <details><summary>Sadakat kartınız var mı?</summary><p>Evet. Kasadan isteyeceğiniz <a href="#sadakat">sadakat kartına</a> her kahve ve her tatlı için bir damga basıyoruz; 8. kahveniz ve 8. tatlınız bizden.</p></details>
    <details><summary>Çalışma saatleriniz nedir?</summary><p>Pazartesi–Cumartesi 11:00–23:00, Pazar 13:00–23:00 arası açığız; yani haftanın her günü sizi bekliyoruz. Şu an açık olup olmadığımızı aşağıdaki iletişim bölümünden görebilirsiniz.</p></details>
   </div>
  </div>
@@ -773,7 +760,7 @@ body.menu-open .cartbar{opacity:0;pointer-events:none}
    </div>
    <div>
     <h4>Keşfet</h4>
-    <ul><li><a href="#hakkimizda">Hakkımızda</a></li><li><a href="#qr-menu">QR Menü</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#kutlama">Özel Günler</a></li><li><a href="#yorumlar">Yorumlar</a></li><li><a href="#sss">Sık Sorulanlar</a></li><li><a href="#siparis">Sipariş &amp; Hediye</a></li><li><a href="calisma-dostu-kafe/">Ders &amp; çalışma için</a></li><li><a href="dogum-gunu-kutlama/">Doğum günü kutlaması</a></li><li><a href="#iletisim">İletişim</a></li></ul>
+    <ul><li><a href="#hakkimizda">Hakkımızda</a></li><li><a href="#qr-menu">QR Menü</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#kutlama">Özel Günler</a></li><li><a href="#yorumlar">Yorumlar</a></li><li><a href="#sss">Sık Sorulanlar</a></li><li><a href="#sadakat">Sadakat Kartı</a></li><li><a href="calisma-dostu-kafe/">Ders &amp; çalışma için</a></li><li><a href="dogum-gunu-kutlama/">Doğum günü kutlaması</a></li><li><a href="#iletisim">İletişim</a></li></ul>
    </div>
    <div>
     <h4>İletişim</h4>
@@ -848,100 +835,6 @@ body.menu-open .cartbar{opacity:0;pointer-events:none}
    <button type="submit" class="btn btn-wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM12 0a12 12 0 0 0-10.3 18L0 24l6.2-1.6A12 12 0 1 0 12 0z"/></svg> WhatsApp ile Gönder</button>
    <a href="tel:+905388341383" class="btn btn-call"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg> Telefonla Ara</a>
    <p class="rez-note">Rezervasyonunuz, size dönüş yaptığımızda kesinleşir.</p>
-  </div>
- </form>
-</dialog>
-
-<button type="button" class="cartbar" id="cartbar" aria-label="Sepeti aç"><b id="cartCount">0</b><span id="cartSum">0 ₺</span><span class="go">Siparişi Tamamla →</span></button>
-
-<dialog class="rez" id="varDlg" aria-labelledby="varDlgT">
- <form method="dialog">
-  <div class="rez-head"><span class="eyebrow">Coffeelin</span><h2 id="varDlgT">Seçiminiz</h2><p></p><button type="button" class="rez-x" data-close aria-label="Kapat">×</button></div>
-  <div class="rez-body"><div class="var-opts" id="varOpts"></div></div>
- </form>
-</dialog>
-
-<dialog class="rez" id="cartDlg" aria-labelledby="cartDlgT">
- <form id="cartForm" novalidate>
-  <div class="rez-head"><span class="eyebrow">Coffeelin</span><h2 id="cartDlgT">Siparişiniz</h2><p>Siparişiniz WhatsApp'tan hazır mesaj olarak bize gelir.</p><button type="button" class="rez-x" data-close aria-label="Kapat">×</button></div>
-  <div class="rez-body">
-   <div class="cart-list" id="cartList"></div>
-   <div class="cart-total"><span>Toplam</span><span id="cartTotal">0 ₺</span></div>
-   <div>
-    <span class="lbl">Sipariş şekli</span>
-    <div class="chips" role="radiogroup">
-     <label><input type="radio" name="mode" value="masa" checked><span>Masadayım</span></label>
-     <label><input type="radio" name="mode" value="gelal"><span>Gelip alacağım</span></label>
-     <label id="paketOpt"><input type="radio" name="mode" value="paket"><span>Paket servis</span></label>
-    </div>
-   </div>
-   <div class="when show" data-when="masa"><label for="cMasa">Masa numarası</label><input type="text" id="cMasa" inputmode="numeric" placeholder="Örn. 4 (bilmiyorsanız boş bırakın)"></div>
-   <div class="when" data-when="gelal"><label for="cTime">Ne zaman alacaksınız?</label><select id="cTime"></select></div>
-   <div class="when" data-when="paket"><label for="cAddr">Teslimat adresi</label><textarea id="cAddr" rows="2" placeholder="Mahalle, sokak, bina ve daire no"></textarea><p class="rez-hint">Paket servis bölgemizi ve süresini WhatsApp'tan teyit ederiz.</p></div>
-   <div><label for="cName">Adınız</label><input type="text" id="cName" autocomplete="name" placeholder="İsteğe bağlı"></div>
-   <div><label for="cNote">Not</label><textarea id="cNote" rows="2" placeholder="Örn. laktozsuz süt, şekersiz, alerji bilgisi…"></textarea></div>
-   <p class="rez-err" id="cartErr" role="alert"></p>
-  </div>
-  <div class="rez-foot">
-   <button type="submit" class="btn btn-wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM12 0a12 12 0 0 0-10.3 18L0 24l6.2-1.6A12 12 0 1 0 12 0z"/></svg> WhatsApp ile Gönder</button>
-   <button type="button" class="btn btn-call" id="cartClear">Sepeti Boşalt</button>
-   <p class="rez-note">Siparişiniz, WhatsApp'tan onayladığımızda hazırlanmaya başlar. Fiyatlar menüdeki fiyatlardır.</p>
-  </div>
- </form>
-</dialog>
-
-<dialog class="rez" id="bulkDlg" aria-labelledby="bulkDlgT">
- <form id="bulkForm" novalidate>
-  <div class="rez-head"><span class="eyebrow">Coffeelin</span><h2 id="bulkDlgT">Ofis &amp; Toplu Sipariş</h2><p>İhtiyacınızı yazın, size uygunluk ve fiyatla dönelim.</p><button type="button" class="rez-x" data-close aria-label="Kapat">×</button></div>
-  <div class="rez-body">
-   <div><label for="bName">Firma / Ad Soyad</label><input type="text" id="bName" placeholder="Örn. ABC Mimarlık – Ayşe Yılmaz"></div>
-   <div class="rez-row">
-    <div><label for="bDate">Tarih</label><input type="date" id="bDate"></div>
-    <div><label for="bTime">Saat</label><input type="text" id="bTime" placeholder="Örn. 14:00"></div>
-   </div>
-   <div><label for="bPpl">Kaç kişilik?</label><input type="text" id="bPpl" inputmode="numeric" placeholder="Örn. 15"></div>
-   <div><label for="bWhat">Neler istiyorsunuz?</label><textarea id="bWhat" rows="3" placeholder="Örn. 10 filtre kahve, 5 latte, 15 dilim tatlı"></textarea></div>
-   <div>
-    <span class="lbl">Teslim</span>
-    <div class="chips" role="radiogroup">
-     <label><input type="radio" name="bmode" value="Gelip alacağız" checked><span>Gelip alacağız</span></label>
-     <label class="paketOnly"><input type="radio" name="bmode" value="Adrese teslim"><span>Adrese teslim</span></label>
-    </div>
-   </div>
-   <div class="when" id="bAddrW"><label for="bAddr">Adres</label><textarea id="bAddr" rows="2"></textarea></div>
-   <p class="rez-err" id="bulkErr" role="alert"></p>
-  </div>
-  <div class="rez-foot">
-   <button type="submit" class="btn btn-wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM12 0a12 12 0 0 0-10.3 18L0 24l6.2-1.6A12 12 0 1 0 12 0z"/></svg> WhatsApp ile Gönder</button>
-   <a href="tel:+905388341383" class="btn btn-call">Telefonla Ara</a>
-  </div>
- </form>
-</dialog>
-
-<dialog class="rez" id="giftDlg" aria-labelledby="giftDlgT">
- <form id="giftForm" novalidate>
-  <div class="rez-head"><span class="eyebrow">Coffeelin</span><h2 id="giftDlgT">Hediye Çeki</h2><p>Tutarı seçin, ödeme ve teslimi WhatsApp'tan birlikte ayarlayalım.</p><button type="button" class="rez-x" data-close aria-label="Kapat">×</button></div>
-  <div class="rez-body">
-   <div>
-    <span class="lbl">Tutar</span>
-    <div class="chips amounts" role="radiogroup">
-     <label><input type="radio" name="gamt" value="250"><span>250 ₺</span></label>
-     <label><input type="radio" name="gamt" value="500" checked><span>500 ₺</span></label>
-     <label><input type="radio" name="gamt" value="1000"><span>1000 ₺</span></label>
-     <label><input type="radio" name="gamt" value="diger"><span>Başka tutar</span></label>
-    </div>
-   </div>
-   <div class="when" id="gOtherW"><label for="gOther">Tutar (₺)</label><input type="text" id="gOther" inputmode="numeric" placeholder="Örn. 750"></div>
-   <div class="rez-row">
-    <div><label for="gFrom">Kimden</label><input type="text" id="gFrom" placeholder="Adınız"></div>
-    <div><label for="gTo">Kime</label><input type="text" id="gTo" placeholder="Hediye edilen kişi"></div>
-   </div>
-   <div><label for="gMsg">Çekteki mesajınız</label><textarea id="gMsg" rows="2" placeholder="Örn. İyi ki doğdun! Bir kahve benden :)"></textarea></div>
-   <p class="rez-err" id="giftErr" role="alert"></p>
-  </div>
-  <div class="rez-foot">
-   <button type="submit" class="btn btn-wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM12 0a12 12 0 0 0-10.3 18L0 24l6.2-1.6A12 12 0 1 0 12 0z"/></svg> WhatsApp ile Gönder</button>
-   <a href="tel:+905388341383" class="btn btn-call">Telefonla Ara</a>
   </div>
  </form>
 </dialog>
@@ -1143,7 +1036,7 @@ body.menu-open .cartbar{opacity:0;pointer-events:none}
   g[3].forEach(function(it,ii){
    var n=N[it[0]],ex='',codes='';
    if(n){codes=n[2].map(function(c){return c.replace('?','');}).join(' ');ex='<p class="qrm-ing"><b>İçindekiler:</b> '+n[0]+'</p><div class="qrm-tags"><span class="qrm-tag kcal">'+kcalTxt(n[1])+'</span>'+alHtml(n[2])+'</div>';}
-   var sold=it[4]==='sold';h+='<div class="qrm-item'+(sold?' sold':'')+'" data-al="'+codes+'"><div class="qrm-thumb">'+(it[3]!=null?'<img loading="lazy" src="'+(typeof it[3]==='string'?it[3]:u(it[3],240))+'" alt="'+it[0]+'">':it[0].charAt(0))+'</div><div class="qrm-info"><h4>'+it[0]+(sold?' <span class="qrm-sold">Bugün tükendi</span>':'')+'</h4><p>'+it[1]+'</p>'+ex+'</div><div class="qrm-price">'+it[2]+' ₺'+(sold?'':'<button type="button" class="qrm-add" aria-label="'+it[0]+' sepete ekle" data-g="'+gi+'" data-i="'+ii+'">+</button>')+'</div></div>';
+   var sold=it[4]==='sold';h+='<div class="qrm-item'+(sold?' sold':'')+'" data-al="'+codes+'"><div class="qrm-thumb">'+(it[3]!=null?'<img loading="lazy" src="'+(typeof it[3]==='string'?it[3]:u(it[3],240))+'" alt="'+it[0]+'">':it[0].charAt(0))+'</div><div class="qrm-info"><h4>'+it[0]+(sold?' <span class="qrm-sold">Bugün tükendi</span>':'')+'</h4><p>'+it[1]+'</p>'+ex+'</div><div class="qrm-price">'+it[2]+' ₺</div></div>';
   });
   qb.insertAdjacentHTML('beforeend',h+'</div></div>');
  });
@@ -1311,103 +1204,8 @@ body.menu-open .cartbar{opacity:0;pointer-events:none}
    d.addEventListener('click',function(e){if(e.target===d)d.close();});
    var x=d.querySelector('[data-close]');if(x)x.addEventListener('click',function(){d.close();});
   });
-  if(!C.PAKET_SERVIS){var po=$('paketOpt');if(po)po.style.display='none';document.querySelectorAll('.paketOnly').forEach(function(el){el.style.display='none';});}
 
-  // --- Sepet
-  var cart=[];try{cart=JSON.parse(store('cl-cart')||'[]')||[];}catch(e){cart=[];}
-  var bar=$('cartbar'),list=$('cartList'),cartDlg=$('cartDlg'),varDlg=$('varDlg');
-  function price(p,idx){var a=String(p).split('/').map(function(x){return parseInt(x.replace(/\D/g,''),10);});var v=a[Math.min(idx,a.length-1)];return isNaN(v)?0:v;}
-  function variants(g,it){
-   var name=it[0],pr=String(it[2]),ps=pr.split('/');
-   if(name.indexOf(' / ')>-1)return name.split(' / ').map(function(n,i){return{label:n.trim(),name:n.trim(),price:price(pr,i)};});
-   if(ps.length>1){var lab=(g[2]&&g[2].split('/').length===ps.length)?g[2].split('/'):(/küçük \/ büyük/i.test(it[1])?['Küçük','Büyük']:ps.map(function(_,i){return 'Seçenek '+(i+1);}));
-    return lab.map(function(l,i){l=l.trim();l=l.charAt(0)+l.slice(1).toLocaleLowerCase('tr-TR');return{label:l,name:name+' ('+l+')',price:price(pr,i)};});}
-   return null;
-  }
-  function save(){store('cl-cart',JSON.stringify(cart));}
-  function add(name,pr){var f=cart.filter(function(c){return c.n===name;})[0];if(f)f.q++;else cart.push({n:name,p:pr,q:1});save();render();}
-  function total(){return cart.reduce(function(s,c){return s+c.p*c.q;},0);}
-  function count(){return cart.reduce(function(s,c){return s+c.q;},0);}
-  function render(){
-   var n=count();bar.classList.toggle('show',n>0);$('cartCount').textContent=n;$('cartSum').textContent=fmt(total());$('cartTotal').textContent=fmt(total());
-   if(!n){list.innerHTML='<p class="cart-empty">Sepetiniz boş. Menüden ürün ekleyin.</p>';return;}
-   list.innerHTML='';
-   cart.forEach(function(c,i){
-    var r=document.createElement('div');r.className='cart-row';
-    r.innerHTML='<div class="nm"></div><div class="qty"><button type="button" aria-label="Azalt">−</button><output></output><button type="button" aria-label="Arttır">+</button></div><div class="pr"></div>';
-    r.querySelector('.nm').textContent=c.n;r.querySelector('output').textContent=c.q;r.querySelector('.pr').textContent=fmt(c.p*c.q);
-    var b=r.querySelectorAll('button');
-    b[0].addEventListener('click',function(){c.q--;if(c.q<1)cart.splice(i,1);save();render();});
-    b[1].addEventListener('click',function(){c.q++;save();render();});
-    list.appendChild(r);
-   });
-  }
-  document.addEventListener('click',function(e){
-   var b=e.target.closest&&e.target.closest('.qrm-add');if(!b)return;
-   var g=M[+b.dataset.g],it=g[3][+b.dataset.i],v=variants(g,it);
-   function done(){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');}
-   if(!v){add(it[0],price(it[2],0));done();return;}
-   $('varDlgT').textContent=it[0];var o=$('varOpts');o.innerHTML='';
-   v.forEach(function(x){var btn=document.createElement('button');btn.type='button';btn.innerHTML='<b></b><span></span>';btn.querySelector('b').textContent=x.label;btn.querySelector('span').textContent=fmt(x.price);
-    btn.addEventListener('click',function(){add(x.name,x.price);varDlg.close();done();});o.appendChild(btn);});
-   openDlg(varDlg);
-  });
-  function fillTimes(){var s=$('cTime');s.innerHTML='<option value="">En kısa sürede</option>';var now=new Date(),t=Math.ceil((now.getHours()*60+now.getMinutes()+20)/15)*15,open=(now.getDay()===0?13:11)*60;t=Math.max(t,open);for(;t<=22*60+45;t+=15){var v=pad(Math.floor(t/60))+':'+pad(t%60);s.add(new Option(v,v));}}
-  bar.addEventListener('click',function(){fillTimes();render();openDlg(cartDlg);});
-  $('cartClear').addEventListener('click',function(){cart=[];save();render();cartDlg.close();});
-  function bindWhen(form,name){form.querySelectorAll('input[name='+name+']').forEach(function(r){r.addEventListener('change',function(){var v=form.querySelector('input[name='+name+']:checked').value;form.querySelectorAll('[data-when]').forEach(function(w){w.classList.toggle('show',w.dataset.when===v);});});});}
-  var cf=$('cartForm');bindWhen(cf,'mode');
-  cf.addEventListener('submit',function(e){
-   e.preventDefault();var err=$('cartErr');
-   if(!count()){err.textContent='Sepetiniz boş.';err.classList.add('show');return;}
-   var m=cf.querySelector('input[name=mode]:checked').value,addr=$('cAddr').value.trim();
-   if(m==='paket'&&!addr){err.textContent='Paket servis için adresinizi yazın.';err.classList.add('show');$('cAddr').focus();return;}
-   err.classList.remove('show');
-   var L=['Merhaba, sipariş vermek istiyorum:',''];
-   cart.forEach(function(c){L.push('- '+c.q+' x '+c.n+' ('+fmt(c.p*c.q)+')');});
-   L.push('Toplam: '+fmt(total()),'');
-   if(m==='masa'){var t=$('cMasa').value.trim();L.push('Sipariş şekli: Masadayım'+(t?' (Masa '+t+')':''));}
-   else if(m==='gelal')L.push('Sipariş şekli: Gelip alacağım ('+($('cTime').value||'En kısa sürede')+')');
-   else L.push('Sipariş şekli: Paket servis','Adres: '+addr);
-   var nm=$('cName').value.trim(),nt=$('cNote').value.trim();
-   if(nm)L.push('İsim: '+nm);if(nt)L.push('Not: '+nt);
-   clTrack('order_whatsapp','order');wa(L);
-  });
-  render();
 
-  // --- Ofis & toplu sipariş
-  var bf=$('bulkForm'),bd=$('bulkDlg');
-  document.querySelectorAll('[data-open=bulk]').forEach(function(b){b.addEventListener('click',function(){openDlg(bd);});});
-  var today=new Date();$('bDate').min=today.getFullYear()+'-'+pad(today.getMonth()+1)+'-'+pad(today.getDate());
-  bf.querySelectorAll('input[name=bmode]').forEach(function(r){r.addEventListener('change',function(){$('bAddrW').classList.toggle('show',bf.querySelector('input[name=bmode]:checked').value==='Adrese teslim');});});
-  bf.addEventListener('submit',function(e){
-   e.preventDefault();var err=$('bulkErr'),what=$('bWhat').value.trim();
-   if(!what){err.textContent='Lütfen ne istediğinizi yazın.';err.classList.add('show');$('bWhat').focus();return;}
-   err.classList.remove('show');
-   var L=['Merhaba, toplu sipariş vermek istiyorum:',''],v;
-   if((v=$('bName').value.trim()))L.push('- Firma / İsim: '+v);
-   if((v=$('bDate').value)){var a=v.split('-');L.push('- Tarih: '+new Date(+a[0],a[1]-1,+a[2]).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric',weekday:'long'}));}
-   if((v=$('bTime').value.trim()))L.push('- Saat: '+v);
-   if((v=$('bPpl').value.trim()))L.push('- Kişi sayısı: '+v);
-   L.push('- İstenenler: '+what);
-   var md=bf.querySelector('input[name=bmode]:checked').value;L.push('- Teslim: '+md+(md==='Adrese teslim'&&$('bAddr').value.trim()?' ('+$('bAddr').value.trim()+')':''));
-   clTrack('bulk_order_whatsapp','order');wa(L);
-  });
-
-  // --- Hediye çeki
-  var gf=$('giftForm'),gd=$('giftDlg');
-  document.querySelectorAll('[data-open=gift]').forEach(function(b){b.addEventListener('click',function(){openDlg(gd);});});
-  gf.querySelectorAll('input[name=gamt]').forEach(function(r){r.addEventListener('change',function(){$('gOtherW').classList.toggle('show',gf.querySelector('input[name=gamt]:checked').value==='diger');});});
-  gf.addEventListener('submit',function(e){
-   e.preventDefault();var err=$('giftErr'),a=gf.querySelector('input[name=gamt]:checked').value;
-   if(a==='diger'){a=$('gOther').value.replace(/\D/g,'');if(!a){err.textContent='Lütfen tutarı yazın.';err.classList.add('show');$('gOther').focus();return;}}
-   err.classList.remove('show');
-   var L=['Merhaba, hediye çeki almak istiyorum:','','- Tutar: '+fmt(+a)],v;
-   if((v=$('gFrom').value.trim()))L.push('- Kimden: '+v);
-   if((v=$('gTo').value.trim()))L.push('- Kime: '+v);
-   if((v=$('gMsg').value.trim()))L.push('- Mesaj: '+v);
-   clTrack('gift_card_whatsapp','order');wa(L);
-  });
  })();
  document.getElementById('yr').textContent=new Date().getFullYear();
 })();
