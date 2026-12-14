@@ -31,6 +31,8 @@ window.clTrack=function(ev,kind){try{var C=CL_CONFIG;if(!window.clTagsLoaded)ret
 (function(){try{if(localStorage.getItem('cl-consent')==='granted')clLoadTags();}catch(e){}})();
 </script>
 <link rel="canonical" href="https://coffeelin.com.tr/">
+<link rel="alternate" hreflang="tr" href="https://coffeelin.com.tr/">
+<link rel="alternate" hreflang="en" href="https://coffeelin.com.tr/en/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Great+Vibes&display=swap" rel="stylesheet">
@@ -77,6 +79,7 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:500;line-height:1.12;l
 .nav.scrolled .nav-links a:not(.btn){color:var(--espresso)}
 .nav-links .btn{padding:10px 22px}
 .nav-extra{display:none}
+.nav-links .lang{font-weight:700;letter-spacing:.06em}
 .nav-links a{white-space:nowrap}
 @media (min-width:821px) and (max-width:1220px){.nav-links{gap:18px}.nav-links a{font-size:.86rem}.nav-links .btn{padding:9px 16px}}
 @media (min-width:821px) and (max-width:960px){.nav-links{gap:13px}.nav-links a{font-size:.8rem}.nav-links .btn{padding:8px 12px}.logo .script{font-size:1.9rem}.logo small{display:none}}
@@ -460,6 +463,7 @@ body.menu-open .cartbar{opacity:0;pointer-events:none}
  .nav-links li.rez-li+li .btn{margin-top:12px}
  .nav.open .nav-links li:nth-child(8){transition-delay:.41s}
  .nav.open .nav-links li:nth-child(9){transition-delay:.46s}
+ .nav.open .nav-links li:nth-child(10){transition-delay:.51s}
  .nav-extra{display:block;margin-top:22px;text-align:center;color:rgba(255,255,255,.6);font-size:.85rem;line-height:1.8}
  .nav-links .nav-extra a{display:inline;color:var(--gold-2);font-family:inherit;font-size:inherit;font-weight:600;padding:0;border:0}
  .nav-links .nav-extra a::before{content:none}
@@ -499,6 +503,7 @@ body.menu-open .cartbar{opacity:0;pointer-events:none}
    <li><a href="#yorumlar">Yorumlar</a></li>
    <li><a href="#sss">SSS</a></li>
    <li><a href="#iletisim">İletişim</a></li>
+   <li><a href="en/" class="lang" hreflang="en" lang="en">EN</a></li>
    <li class="rez-li"><a href="#rezervasyon" class="btn btn-outline" data-rez>Rezervasyon Yap</a></li>
    <li><a href="tel:+905388341383" class="btn btn-gold">Hemen Ara</a></li>
    <li class="nav-extra">Pzt–Cmt 11:00–23:00 · Pazar 13:00–23:00<br><a href="https://www.instagram.com/coffeelin_coffee/" target="_blank" rel="noopener">@coffeelin_coffee</a></li>
