@@ -150,6 +150,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.15
 .qrm-info h4{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;line-height:1.2}
 .qrm-info p{font-size:.84rem;color:var(--muted);line-height:1.45;margin-top:3px}
 .qrm-price{font-weight:700;color:var(--gold);white-space:nowrap;font-size:1rem;text-align:right}
+.qrm-gnote{color:var(--muted);font-size:.88rem;font-style:italic;margin:-2px 0 12px}
 .qrm-note{text-align:center;color:var(--muted);font-size:.88rem;margin-top:10px}
 .qrm-item{align-items:flex-start}
 .qrm-item .qrm-price{padding-top:2px}
@@ -246,6 +247,31 @@ footer.site a:hover{color:var(--gold-2)}
 .socials a:hover{background:var(--gold);border-color:var(--gold);color:#fff}
 .socials svg{width:18px;height:18px;fill:currentColor}
 .copy{border-top:1px solid rgba(255,255,255,.08);padding-top:24px;font-size:.82rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* KUTLAMA + SSS + ek */
+.reviews-cta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.reviews-hint{text-align:center;color:var(--muted);font-size:.88rem;margin-top:14px}
+.info-actions{display:flex;flex-wrap:wrap;gap:12px}
+.info-actions .btn{flex:1 1 170px;justify-content:center;white-space:nowrap;padding:14px 20px}
+.celebrate{background:radial-gradient(circle at 12% 0,rgba(212,169,90,.22),transparent 50%),var(--espresso);color:#fff}
+.celebrate .section-head h2{color:#fff}
+.celebrate .section-head p{color:rgba(255,255,255,.72)}
+.cel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cel-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:30px}
+.cel-card .ic{font-size:1.9rem;margin-bottom:12px}
+.cel-card h3{font-size:1.6rem;margin-bottom:8px;color:var(--gold-2)}
+.cel-card p{color:rgba(255,255,255,.75);font-size:.95rem}
+.cel-cta{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:44px}
+.faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.faq details{background:var(--white);border:1px solid var(--sand);border-radius:14px;transition:box-shadow .3s}
+.faq details[open]{box-shadow:var(--shadow)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.5rem;font-weight:400;color:var(--gold);transition:transform .3s;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 24px 20px;color:var(--muted)}
+.faq details p a{color:var(--gold);font-weight:600}
+@media (max-width:820px){.cel-grid{grid-template-columns:1fr}}
 
 /* REZERVASYON */
 .btn-outline{border-color:var(--gold-2);color:#fff;background:transparent}
@@ -373,6 +399,9 @@ footer.site a:hover{color:var(--gold-2)}
  .qr-teaser-inner{padding:28px}
 }
 </style>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wi-Fi var mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, misafirlerimiz için ücretsiz Wi-Fi var."}}, {"@type": "Question", "name": "Priz var mı, laptopla çalışmaya uygun mu?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, prizlerimiz var. Ders çalışmak ve laptopla çalışmak için rahat bir ortamımız var."}}, {"@type": "Question", "name": "Evcil hayvan kabul ediyor musunuz?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, evcil hayvan dostuyuz. Dostlarınızla birlikte gelebilirsiniz."}}, {"@type": "Question", "name": "Yakında park yeri var mı?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, kafemizin yakınında, sokak üzerinde park yeri mevcut."}}, {"@type": "Question", "name": "Sigara içilebilir mi?", "acceptedAnswer": {"@type": "Answer", "text": "Açık hava bölümümüzde sigara içilebilir."}}, {"@type": "Question", "name": "Dışarıdan pasta getirebilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, kutlamalarınız için dışarıdan pasta getirebilirsiniz. Kendi süslemenizi de getirip masanızı hazırlayabilirsiniz."}}, {"@type": "Question", "name": "Rezervasyon yapabilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Rezervasyon formunu doldurup WhatsApp'tan gönderebilir ya da 0538 834 13 83'ü arayabilirsiniz."}}, {"@type": "Question", "name": "Çalışma saatleriniz nedir?", "acceptedAnswer": {"@type": "Answer", "text": "Pazartesi–Cumartesi 11:00–23:00, Pazar 13:00–23:00 arası açığız."}}]}
+</script>
 </head>
 <body>
 
@@ -402,6 +431,7 @@ footer.site a:hover{color:var(--gold-2)}
    <p>Birbirinden lezzetli tatlılar, özenle demlenen kahveler ve kendinizi evinizde hissedeceğiniz samimi bir ortam. Coffeelin'e hoş geldiniz.</p>
    <div class="hero-actions">
     <a href="#qr-menu" class="btn btn-gold">Menüyü İncele →</a>
+    <a href="#rezervasyon" class="btn btn-ghost" data-rez>Rezervasyon Yap</a>
     <a href="https://maps.app.goo.gl/4QbdQwsqaEZY2prj8" target="_blank" rel="noopener" class="btn btn-ghost">Yol Tarifi Al</a>
    </div>
    <div class="hero-badges">
@@ -507,6 +537,22 @@ footer.site a:hover{color:var(--gold-2)}
  <button class="lb-btn lb-next" aria-label="Sonraki">›</button>
 </div>
 
+<section class="section celebrate" id="kutlama">
+ <div class="container">
+  <div class="section-head reveal">
+   <span class="eyebrow">Özel Günler</span>
+   <h2>Özel günlerinizi Coffeelin'de kutlayın</h2>
+   <p>Doğum günü, yıldönümü ya da küçük bir sürpriz… Sevdiklerinizle bir araya gelin, kutlamanızı ev sıcaklığında bir ortamda yapın.</p>
+  </div>
+  <div class="cel-grid">
+   <div class="cel-card reveal"><div class="ic">🎂</div><h3>Pastanızı getirin</h3><p>Dışarıdan pasta getirebilirsiniz. Kutlamanızın pastasını dilediğiniz yerden alıp bize gelin.</p></div>
+   <div class="cel-card reveal"><div class="ic">🎈</div><h3>Süslemenizi getirin</h3><p>Balon, isim yazısı, mum… Kendi süslemenizi getirip masanızı dilediğiniz gibi hazırlayabilirsiniz.</p></div>
+   <div class="cel-card reveal"><div class="ic">📅</div><h3>Önceden haber verin</h3><p>Kişi sayısını ve tarihi bize iletin, masanızı sizin için ayıralım. Rezervasyon birkaç saniye sürer.</p></div>
+  </div>
+  <div class="cel-cta reveal"><a href="#rezervasyon" class="btn btn-gold" data-rez>Rezervasyon Yap</a><a href="tel:+905388341383" class="btn btn-ghost">Hemen Ara</a></div>
+ </div>
+</section>
+
 <section class="section reviews" id="yorumlar">
  <div class="container">
   <div class="section-head reveal">
@@ -528,7 +574,8 @@ footer.site a:hover{color:var(--gold-2)}
    <article class="review reveal"><div class="stars">★★★★★</div><p>Emek çevresinde kalabalık zincir kafelerden sıkıldıysanız ve sakin, hoş bir kahveci arıyorsanız kesinlikle öneririm. Çok sıcak bir ortamı var, ürünleri taze ve uygun fiyatlı.</p><footer><div class="avatar">E</div><div><b>Ege Y.</b><small><a class="g-link" href="https://maps.app.goo.gl/4QbdQwsqaEZY2prj8" target="_blank" rel="noopener" aria-label="Bu yorumu Google'da gör">Google yorumu ↗</a></small></div></footer></article>
    <article class="review reveal"><div class="stars">★★★★★</div><p>Sıcak ve hoş bir atmosferi var. Kahveleri lezzetli, müzik playlistlerine bayıldım. Ders çalışmak için de uygun. Oldukça rahat hissettiğim bir mekân.</p><footer><div class="avatar">C</div><div><b>Ceren A.</b><small><a class="g-link" href="https://maps.app.goo.gl/4QbdQwsqaEZY2prj8" target="_blank" rel="noopener" aria-label="Bu yorumu Google'da gör">Google yorumu ↗</a></small></div></footer></article>
   </div>
-  <div class="reviews-cta"><a class="btn btn-dark" href="https://maps.app.goo.gl/4QbdQwsqaEZY2prj8" target="_blank" rel="noopener">Tüm yorumları Google'da gör</a></div>
+  <div class="reviews-cta"><a class="btn btn-dark" href="https://maps.app.goo.gl/4QbdQwsqaEZY2prj8" target="_blank" rel="noopener">Tüm yorumları Google'da gör</a><a class="btn btn-gold" id="writeReview" href="https://maps.app.goo.gl/4QbdQwsqaEZY2prj8" target="_blank" rel="noopener">★ Siz de yorum bırakın</a></div>
+  <p class="reviews-hint">Bizi ziyaret ettiyseniz, Google'daki birkaç kelimelik yorumunuz bizim gibi küçük bir işletme için çok değerli.</p>
  </div>
 </section>
 
@@ -545,6 +592,25 @@ footer.site a:hover{color:var(--gold-2)}
    <iframe loading="lazy" src="https://www.instagram.com/p/DRPeUoviGyz/embed/" title="Coffeelin Instagram gönderisi"></iframe>
   </div>
   <div class="insta-cta"><a class="btn btn-gold" href="https://www.instagram.com/coffeelin_coffee/" target="_blank" rel="noopener">Instagram'da Takip Et</a></div>
+ </div>
+</section>
+
+<section class="section" id="sss">
+ <div class="container">
+  <div class="section-head reveal">
+   <span class="eyebrow">Sık Sorulanlar</span>
+   <h2>Merak edilenler</h2>
+  </div>
+  <div class="faq reveal">
+   <details><summary>Wi-Fi var mı?</summary><p>Evet, misafirlerimiz için ücretsiz Wi-Fi var.</p></details>
+   <details><summary>Priz var mı, laptopla çalışmaya uygun mu?</summary><p>Evet, prizlerimiz var. Ders çalışmak ve laptopla çalışmak için rahat bir ortamımız var.</p></details>
+   <details><summary>Evcil hayvan kabul ediyor musunuz?</summary><p>Evet, evcil hayvan dostuyuz. Dostlarınızla birlikte gelebilirsiniz.</p></details>
+   <details><summary>Yakında park yeri var mı?</summary><p>Evet, kafemizin yakınında, sokak üzerinde park yeri mevcut.</p></details>
+   <details><summary>Sigara içilebilir mi?</summary><p>Açık hava bölümümüzde sigara içilebilir.</p></details>
+   <details><summary>Dışarıdan pasta getirebilir miyim?</summary><p>Evet, kutlamalarınız için dışarıdan pasta getirebilirsiniz. Kendi süslemenizi de getirip masanızı hazırlayabilirsiniz.</p></details>
+   <details><summary>Rezervasyon yapabilir miyim?</summary><p>Evet. <a href="#rezervasyon" data-rez>Rezervasyon formunu</a> doldurup WhatsApp'tan gönderebilir ya da <a href="tel:+905388341383">0538 834 13 83</a>'ü arayabilirsiniz.</p></details>
+   <details><summary>Çalışma saatleriniz nedir?</summary><p>Pazartesi–Cumartesi 11:00–23:00, Pazar 13:00–23:00 arası açığız.</p></details>
+  </div>
  </div>
 </section>
 
@@ -573,6 +639,7 @@ footer.site a:hover{color:var(--gold-2)}
       <tr data-d="0"><td>Pazar</td><td>13:00 – 23:00</td></tr>
      </table></div></div>
     <div class="info-row"><div class="ic">✨</div><div><small>Olanaklar</small>İçeride servis · Paket servis · Açık hava bölümü · Ücretsiz Wi-Fi · Kredi kartı &amp; temassız ödeme · Ücretsiz park yeri</div></div>
+    <div class="info-actions"><a href="#rezervasyon" class="btn btn-gold" data-rez>Rezervasyon Yap</a><a href="https://wa.me/905388341383" target="_blank" rel="noopener" class="btn btn-ghost">WhatsApp'tan Yazın</a></div>
    </div>
    <div class="map reveal">
     <iframe loading="lazy" title="Coffeelin konumu" src="https://www.google.com/maps?q=Coffeelin+Dessert+%26+Coffee+House,+9.+Cad.+7/A,+Emek,+%C3%87ankaya,+Ankara&ll=39.9174032,32.8183158&z=16&output=embed" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -595,7 +662,7 @@ footer.site a:hover{color:var(--gold-2)}
    </div>
    <div>
     <h4>Keşfet</h4>
-    <ul><li><a href="#hakkimizda">Hakkımızda</a></li><li><a href="#qr-menu">QR Menü</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#yorumlar">Yorumlar</a></li><li><a href="#iletisim">İletişim</a></li></ul>
+    <ul><li><a href="#hakkimizda">Hakkımızda</a></li><li><a href="#qr-menu">QR Menü</a></li><li><a href="#galeri">Galeri</a></li><li><a href="#kutlama">Özel Günler</a></li><li><a href="#yorumlar">Yorumlar</a></li><li><a href="#sss">Sık Sorulanlar</a></li><li><a href="#iletisim">İletişim</a></li></ul>
    </div>
    <div>
     <h4>İletişim</h4>
@@ -657,7 +724,7 @@ footer.site a:hover{color:var(--gold-2)}
     <div id="rezDecoWrap" hidden>
      <label for="rezDecoNote">Neler getireceksiniz?</label>
      <textarea id="rezDecoNote" rows="2" placeholder="Örn. balon, isim yazısı, mum…"></textarea>
-     <p class="rez-hint">Kafemizde pasta ve süsleme hizmeti bulunmuyor; kendi süslemenizi getirip masanızı hazırlayabilirsiniz.</p>
+     <p class="rez-hint">Kafemizde pasta ve süsleme hizmeti bulunmuyor; kendi pastanızı ve süslemenizi getirebilirsiniz.</p>
     </div>
    </div>
    <div>
@@ -732,7 +799,7 @@ footer.site a:hover{color:var(--gold-2)}
  ]],
  ['soguk','Soğuk Kahveler','',[
   ['Iced Americano','Buz üzerinde espresso ve soğuk su','220',13],
-  ['Iced Filtre','Buz üzerinde filtre kahve','230',7],
+  ['Iced Filtre','Buz üzerinde filtre kahve','230'],
   ['Iced Sütlü Filtre','Soğuk süt ile filtre kahve','240'],
   ['Iced Latte','Buz, soğuk süt ve espresso','260'],
   ['Iced Mocha / White Mocha','Bitter ya da beyaz çikolatalı soğuk latte','280'],
@@ -745,12 +812,12 @@ footer.site a:hover{color:var(--gold-2)}
  ['klasik','Klasikler','TEK / DUBLE',[
   ['Türk Kahvesi','Geleneksel usulde pişirilen köpüklü kahve','150 / 180',4],
   ['Damla Sakızlı Türk Kahvesi','Damla sakızı aromalı Türk kahvesi','150 / 180'],
-  ['Dibek Kahvesi','Yumuşak içimli, aromatik geleneksel kahve','160 / 190',16]
+  ['Dibek Kahvesi','Yumuşak içimli, aromatik geleneksel kahve','160 / 190']
  ]],
  ['diger','Diğer İçecekler','',[
   ['Matcha Latte','Japon yeşil çayı ve süt','230',6],
   ['Iced Matcha Latte','Buz üzerinde matcha ve soğuk süt','250'],
-  ['Sıcak Çikolata','Yoğun ve kremamsı sıcak çikolata','230',10],
+  ['Sıcak Çikolata','Yoğun ve kremamsı sıcak çikolata','230'],
   ['Salep','Tarçın eşliğinde kış klasiği','225',5],
   ['Chai Tea Latte','Baharatlı çay ve süt','230'],
   ['Limonata','Ferahlatıcı limonata','200'],
@@ -770,20 +837,18 @@ footer.site a:hover{color:var(--gold-2)}
   ['Cheesecake','Kremamsı, klasik cheesecake','290'],
   ['Tiramisu','Kahveli, mascarpone kremalı İtalyan klasiği','250'],
   ['Marlenka','Ballı, katmanlı Çek tatlısı','290'],
-  ['Latte Pasta','Kahve kremalı, fındık kaplı pasta','270'],
   ['Mozaik Pasta','Bisküvi ve çikolatalı klasik lezzet','240'],
   ['Sufle','Akışkan çikolata dolgulu, sıcak servis','220'],
   ['Havuçlu Kek','Yumuşak dokulu, tarçınlı kek','195'],
-  ['Apple Cinnamon','Elma ve tarçın dolgulu tatlı hamur işi','280'],
-  ['Berliner','Dolgulu, yumuşak çörek','270']
- ]],
+  ['Berliner','Dolgulu, yumuşak çörek','270'],
+  ['Roll Kruvasan','Çıtır katmanlı rulo kruvasan','275',11]
+ ],'Tatlı çeşitlerimiz günden güne stoğa göre farklılık gösterebilir.'],
  ['atistirmalik','Atıştırmalıklar','',[
-  ['Roll Kruvasan','Çıtır katmanlı rulo kruvasan','275',11],
   ['Poğaça','Peynirli poğaça','75'],
   ['Peynirli Sandviç','Taze hazırlanan peynirli sandviç','195'],
   ['Dana Sandviç','Dana etli doyurucu sandviç','230'],
   ['Protein Bar','Pratik ve besleyici atıştırmalık','110']
- ]],
+ ],'Atıştırmalık çeşitlerimiz günden güne stoğa göre farklılık gösterebilir.'],
  ['ekstra','Ekstralar','',[
   ['Ekstra Shot','Kahvenize ilave espresso','65'],
   ['Ekstra Şurup','Dilediğiniz aromalı şurup','40']
@@ -840,11 +905,9 @@ footer.site a:hover{color:var(--gold-2)}
   'Cheesecake':['Bisküvi tabanı, krem peynir, krema, yumurta, şeker, tereyağı','450',['s','g','y']],
   'Tiramisu':['Kedi dili bisküvi, espresso, mascarpone, yumurta, şeker, kakao','400',['s','g','y']],
   'Marlenka':['Un, bal, tereyağı, yumurta, şeker, krema, ceviz','420',['s','g','y','f']],
-  'Latte Pasta':['Pandispanya, kahveli krema, fındık','400',['s','g','y','f']],
   'Mozaik Pasta':['Bisküvi, kakao, çikolata, tereyağı, süt','380',['s','g','so?','f?']],
   'Sufle':['Bitter çikolata, tereyağı, yumurta, un, şeker','450',['s','g','y','so?']],
   'Havuçlu Kek':['Havuç, un, yumurta, şeker, sıvı yağ, tarçın, ceviz','350',['g','y','f','s?']],
-  'Apple Cinnamon':['Hamur (un, tereyağı, süt, yumurta), elma, tarçın, şeker','380',['s','g','y']],
   'Berliner':['Mayalı hamur (un, süt, yumurta, tereyağı), dolgu, pudra şekeri','350',['s','g','y']],
   'Roll Kruvasan':['Un, tereyağı, süt, yumurta, maya, şeker','380',['s','g','y']],
   'Poğaça':['Un, yoğurt, peynir, yumurta, tereyağı, susam / çörek otu','250',['s','g','y','su?']],
@@ -864,7 +927,7 @@ footer.site a:hover{color:var(--gold-2)}
  M.forEach(function(g,gi){
   var b=document.createElement('button');b.type='button';b.className='qrm-cat'+(gi?'':' active');b.textContent=g[1];
   b.addEventListener('click',function(){document.getElementById('m-'+g[0]).scrollIntoView({behavior:'smooth'});});qc.appendChild(b);
-  var h='<div class="qrm-group" id="m-'+g[0]+'"><h3>'+g[1]+(g[2]?' <small>'+g[2]+'</small>':'')+'</h3><div class="qrm-list">';
+  var h='<div class="qrm-group" id="m-'+g[0]+'"><h3>'+g[1]+(g[2]?' <small>'+g[2]+'</small>':'')+'</h3>'+(g[4]?'<p class="qrm-gnote">'+g[4]+'</p>':'')+'<div class="qrm-list">';
   g[3].forEach(function(it){
    var n=N[it[0]],ex='',codes='';
    if(n){codes=n[2].map(function(c){return c.replace('?','');}).join(' ');ex='<p class="qrm-ing"><b>İçindekiler:</b> '+n[0]+'</p><div class="qrm-tags"><span class="qrm-tag kcal">'+kcalTxt(n[1])+'</span>'+alHtml(n[2])+'</div>';}
