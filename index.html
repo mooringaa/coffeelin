@@ -653,11 +653,11 @@ footer.site a:hover{color:var(--gold-2)}
      <label for="rezOther">Kutlamanın konusu</label>
      <input type="text" id="rezOther" placeholder="Örn. Mezuniyet, terfi…">
     </div>
-    <label class="switch"><input type="checkbox" id="rezDeco"> Masa süslemesi istiyorum</label>
+    <label class="switch"><input type="checkbox" id="rezDeco"> Süslemeyi kendim getireceğim</label>
     <div id="rezDecoWrap" hidden>
-     <label for="rezDecoNote">Süsleme isteğiniz</label>
-     <textarea id="rezDecoNote" rows="2" placeholder="Örn. balon, isim yazısı, renk tercihi, pasta…"></textarea>
-     <p class="rez-hint">Süsleme detaylarını WhatsApp'tan birlikte netleştiririz.</p>
+     <label for="rezDecoNote">Neler getireceksiniz?</label>
+     <textarea id="rezDecoNote" rows="2" placeholder="Örn. balon, isim yazısı, mum…"></textarea>
+     <p class="rez-hint">Kafemizde pasta ve süsleme hizmeti bulunmuyor; kendi süslemenizi getirip masanızı hazırlayabilirsiniz.</p>
     </div>
    </div>
    <div>
@@ -953,15 +953,15 @@ footer.site a:hover{color:var(--gold-2)}
        dn=document.getElementById('rezDecoNote').value.trim(),
        note=document.getElementById('rezNote').value.trim(),
        L=['Merhaba, Coffeelin için rezervasyon yapmak istiyorum.',''];
-   if(name)L.push('👤 İsim: '+name);
-   L.push('👥 Kişi sayısı: '+ppl.textContent);
-   L.push('📅 Tarih: '+ds);
-   L.push('🕒 Saat: '+(time.value||'Fark etmez'));
+   if(name)L.push('- İsim: '+name);
+   L.push('- Kişi sayısı: '+ppl.textContent);
+   L.push('- Tarih: '+ds);
+   L.push('- Saat: '+(time.value||'Fark etmez'));
    if(k){
-    L.push('🎉 Özel kutlama: '+(k==='Diğer'&&other?other:k));
-    L.push('🎈 Süsleme: '+(deco.checked?'İstiyorum'+(dn?' – '+dn:''):'İstemiyorum'));
+    L.push('- Özel kutlama: '+(k==='Diğer'&&other?other:k));
+    L.push('- Süsleme: '+(deco.checked?'Kendimiz getireceğiz'+(dn?' ('+dn+')':''):'Yok'));
    }
-   if(note)L.push('📝 Not: '+note);
+   if(note)L.push('- Not: '+note);
    window.open('https://wa.me/905388341383?text='+encodeURIComponent(L.join('\n')),'_blank','noopener');
   });
  })();
