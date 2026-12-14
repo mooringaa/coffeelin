@@ -180,7 +180,7 @@ h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.15
 .qrm-legend b{color:var(--brown)}
 
 /* GALLERY */
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:14px}
+.gallery{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px;gap:14px}
 .gallery figure{position:relative;overflow:hidden;border-radius:14px;cursor:zoom-in;background:var(--sand)}
 .gallery figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,filter .4s}
 .gallery figure:hover img{transform:scale(1.06);filter:brightness(.88)}
@@ -484,7 +484,7 @@ footer.site a:hover{color:var(--gold-2)}
   </div>
   <div class="sig-grid">
    <figure class="sig reveal"><img src="img/DSCF3488.jpg" data-full="img/DSCF3488.jpg" loading="lazy" alt="Gümüş tepside Türk kahvesi, su ve lokum"><figcaption><h3>Türk Kahvesi</h3><p>Klasik ya da damla sakızlı, lokum eşliğinde.</p></figcaption></figure>
-   <figure class="sig reveal"><img data-p="6" data-w="700" alt="Matcha latte"><figcaption><h3>Matcha Latte</h3><p>Yumuşak içimli, köpüklü ve ferahlatıcı.</p></figcaption></figure>
+   <figure class="sig reveal"><img src="img/DSCF6557.jpg" data-full="img/DSCF6557.jpg" loading="lazy" alt="Matcha latte"><figcaption><h3>Matcha Latte</h3><p>Yumuşak içimli, köpüklü ve ferahlatıcı.</p></figcaption></figure>
    <figure class="sig reveal"><img data-p="11" data-w="700" alt="Kruvasan"><figcaption><h3>Taze Hamur İşleri</h3><p>Kruvasan ve peynirli poğaça.</p></figcaption></figure>
    <figure class="sig reveal"><img src="img/DSCF3467.jpg" data-full="img/DSCF3467.jpg" loading="lazy" alt="Buzlu soğuk kahve"><figcaption><h3>Soğuk Kahveler</h3><p>Iced Americano'dan Iced White Mocha'ya.</p></figcaption></figure>
   </div>
@@ -532,6 +532,13 @@ footer.site a:hover{color:var(--gold-2)}
    <figure><img src="img/DSCF3476.jpg" data-full="img/DSCF3476.jpg" loading="lazy" alt="Buzlu soğuk kahve"></figure>
    <figure><img src="img/DSCF3434.jpg" data-full="img/DSCF3434.jpg" loading="lazy" alt="Çiçekler eşliğinde espresso"></figure>
    <figure class="wide"><img data-p="14" data-w="1000" alt="Açık hava bölümünde çay keyfi"></figure>
+   <figure class="wide"><img src="img/DSCF6452.jpg" data-full="img/DSCF6452.jpg" loading="lazy" alt="Coffeelin iç mekânında oturma alanı"></figure>
+   <figure><img src="img/DSCF6414.jpg" data-full="img/DSCF6414.jpg" loading="lazy" alt="Duvar tabakları ve orkideler"></figure>
+   <figure><img src="img/DSCF6623.jpg" data-full="img/DSCF6623.jpg" loading="lazy" alt="Pasta ve bitki çayı"></figure>
+   <figure class="wide"><img src="img/DSCF6399.jpg" data-full="img/DSCF6399.jpg" loading="lazy" alt="Kahve çekirdeğinden fincana"></figure>
+   <figure><img src="img/DSCF6447.jpg" data-full="img/DSCF6447.jpg" loading="lazy" style="object-position:center 15%" alt="Bi' kahve"></figure>
+   <figure><img src="img/DSCF6529.jpg" data-full="img/DSCF6529.jpg" loading="lazy" alt="Sıcak çikolata"></figure>
+   <figure><img src="img/DSCF6626.jpg" data-full="img/DSCF6626.jpg" loading="lazy" alt="Orman meyveli çikolatalı pasta"></figure>
   </div>
  </div>
 </section>
@@ -788,7 +795,7 @@ footer.site a:hover{color:var(--gold-2)}
   ['Americano','Espresso ve sıcak suyla hazırlanan sade, yumuşak içim','200'],
   ['Filtre Kahve','Taze demlenmiş, dengeli ve aromatik','205'],
   ['Sütlü Filtre','Filtre kahve ve sıcak süt','215'],
-  ['Latte','Espresso, buharda ısıtılmış süt ve ince süt köpüğü','240'],
+  ['Latte','Espresso, buharda ısıtılmış süt ve ince süt köpüğü','240','img/DSCF6428.jpg'],
   ['Mocha / White Mocha','Espresso, süt ve bitter ya da beyaz çikolata','260'],
   ['Berry Mocha / Berry White Mocha','Orman meyveli, çikolatalı latte','270'],
   ['Caramel Latte','Karamel aromalı latte','260'],
@@ -821,10 +828,10 @@ footer.site a:hover{color:var(--gold-2)}
   ['Dibek Kahvesi','Yumuşak içimli, aromatik geleneksel kahve','160 / 190']
  ]],
  ['diger','Diğer İçecekler','',[
-  ['Matcha Latte','Japon yeşil çayı ve süt','230',6],
+  ['Matcha Latte','Japon yeşil çayı ve süt','230','img/DSCF6557.jpg'],
   ['Iced Matcha Latte','Buz üzerinde matcha ve soğuk süt','250'],
-  ['Sıcak Çikolata','Yoğun ve kremamsı sıcak çikolata','230'],
-  ['Salep','Tarçın eşliğinde kış klasiği','225',5],
+  ['Sıcak Çikolata','Yoğun ve kremamsı sıcak çikolata','230','img/DSCF6529.jpg'],
+  ['Salep','Tarçın eşliğinde kış klasiği','225','img/DSCF6470.jpg'],
   ['Chai Tea Latte','Baharatlı çay ve süt','230'],
   ['Limonata','Ferahlatıcı limonata','200'],
   ['Cool Lime','Limeli, ferahlatıcı soğuk içecek','195'],
@@ -837,7 +844,7 @@ footer.site a:hover{color:var(--gold-2)}
  ]],
  ['cay','Çaylar','',[
   ['Demleme Çay','Taze demlenmiş siyah çay · küçük / büyük','80 / 100',9],
-  ['Bitki Çayı Çeşitleri','Günün bitki çayı seçenekleri','180',14]
+  ['Bitki Çayı Çeşitleri','Günün bitki çayı seçenekleri','180','img/DSCF6647.jpg']
  ]],
  ['tatli','Tatlılar','',[
   ['Cheesecake','Kremamsı, klasik cheesecake','290'],
