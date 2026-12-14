@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /masa-karti.html
+
+Sitemap: https://coffeelin.com.tr/sitemap.xml
