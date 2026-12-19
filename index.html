@@ -14,8 +14,8 @@
 /* ===== SİTE AYARLARI — sadece bu bloğu düzenlemen yeterli ===== */
 window.CL_CONFIG={
  GA4_ID:'',            // Google Analytics ölçüm kimliği, ör. 'G-XXXXXXX'
- ADS_ID:'',            // Google Ads kimliği, ör. 'AW-1234567890'
- ADS_LABELS:{phone:'',whatsapp:'',reservation:'',order:''}, // Ads dönüşüm etiketleri
+ ADS_ID:'AW-17550602493',            // Google Ads kimliği, ör. 'AW-1234567890'
+ ADS_LABELS:{phone:'SnfnCISx_M8dEP3h47BB',whatsapp:'n-a5CIex_M8dEP3h47BB',reservation:'D7qyCIqx_M8dEP3h47BB',directions:'A9Y0CIrnhNAdEP3h47BB'}, // Ads dönüşüm etiketleri
  REVIEW_URL:'https://maps.app.goo.gl/4QbdQwsqaEZY2prj8',   // Google yorum bağlantısı
  DUYURU:'',            // Üstteki duyuru bandı yazısı (boşsa görünmez)
  WHATSAPP:'905388341383',
@@ -501,7 +501,7 @@ footer.site a:hover{color:var(--gold-2)}
    <div class="hero-actions">
     <a href="#qr-menu" class="btn btn-gold">Menüyü İncele →</a>
     <a href="#rezervasyon" class="btn btn-ghost" data-rez>Rezervasyon Yap</a>
-    <a href="https://maps.app.goo.gl/4QbdQwsqaEZY2prj8" target="_blank" rel="noopener" class="btn btn-ghost">Yol Tarifi Al</a>
+    <a href="https://maps.app.goo.gl/4QbdQwsqaEZY2prj8" target="_blank" rel="noopener" class="btn btn-ghost" data-track="directions">Yol Tarifi Al</a>
    </div>
    <div class="hero-badges">
     <div><strong>4,9 ★</strong><span>GOOGLE PUANI</span></div>
@@ -724,7 +724,7 @@ footer.site a:hover{color:var(--gold-2)}
      <h3>Coffeelin</h3>
      <div class="status" id="status"><i></i><span>Açık</span></div>
     </div>
-    <div class="info-row"><div class="ic">📍</div><div><small>Adres</small><a href="https://maps.app.goo.gl/4QbdQwsqaEZY2prj8" target="_blank" rel="noopener">Emek Mahallesi, 9. Cadde No: 7/A<br>06490 Çankaya / Ankara</a></div></div>
+    <div class="info-row"><div class="ic">📍</div><div><small>Adres</small><a href="https://maps.app.goo.gl/4QbdQwsqaEZY2prj8" target="_blank" rel="noopener" data-track="directions">Emek Mahallesi, 9. Cadde No: 7/A<br>06490 Çankaya / Ankara</a></div></div>
     <div class="info-row"><div class="ic">📞</div><div><small>Telefon</small><a href="tel:+905388341383">0538 834 13 83</a></div></div>
     <div class="info-row"><div class="ic">🕒</div><div style="flex:1"><small>Çalışma Saatleri</small>
      <table class="hours" id="hours">
@@ -1196,6 +1196,7 @@ footer.site a:hover{color:var(--gold-2)}
    var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'';
    if(h.indexOf('tel:')===0)clTrack('phone_call','phone');
    else if(h.indexOf('wa.me')>-1)clTrack('whatsapp_click','whatsapp');
+   else if(a.getAttribute('data-track')==='directions')clTrack('get_directions','directions');
   });
 
   // --- Ortak dialog yardımcıları
